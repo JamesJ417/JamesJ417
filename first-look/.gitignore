@@ -1,0 +1,5 @@
+# Raw public downloads and working tables are large and reproducible: run ./run_all.sh
+data/
+# Per-home scores are kept out of git on purpose (this repository is public)
+output/scores_current.csv
+__pycache__/

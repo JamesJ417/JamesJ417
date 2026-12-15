@@ -1,0 +1,33 @@
+{
+ "asof": "2026-12-10",
+ "last_full_year": 2025,
+ "backtest": {
+  "homes": 76589,
+  "sales": 3075,
+  "base_rate": 0.040149368708300145,
+  "auc": 0.6620008002457803,
+  "avg_precision": 0.08339245285304002,
+  "test_year": 2025,
+  "tag": "full model",
+  "trees": 689
+ },
+ "backtest_excl_90d": {
+  "homes": 75927,
+  "sales": 2413,
+  "base_rate": 0.03178052603158297,
+  "auc": 0.6556551595941404,
+  "avg_precision": 0.060677975557051546
+ },
+ "backtest_ytd": {
+  "homes": 77541,
+  "sales": 2899,
+  "base_rate": 0.0373866728569402,
+  "auc": 0.6750500531089741,
+  "avg_precision": 0.08941613199057104,
+  "test_year": 2026,
+  "tag": "current year to date",
+  "trees": 385
+ },
+ "homes_scored": 78458,
+ "features": 136
+}
