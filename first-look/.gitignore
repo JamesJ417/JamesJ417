@@ -3,3 +3,4 @@ data/
 # Per-home scores are kept out of git on purpose (this repository is public)
 output/scores_current.csv
 __pycache__/
+first-look-project.zip
