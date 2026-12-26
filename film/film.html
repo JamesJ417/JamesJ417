@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Would You Eat Here? launch film</title>
+<style>
+@font-face { font-family: "Public Sans"; src: url("assets/PublicSans.woff2") format("woff2"); font-weight: 100 900; }
+:root {
+  --bg:#f6f8fb; --bg2:#e9eef5; --surface:#fff; --ink:#16243a; --ink2:#45536a; --ink3:#5a677c;
+  --line:#dde4ed; --line2:#c5cfdc; --brand:#14335c; --brandsoft:#e6edf7; --accent:#ce501d; --action:#ad3f13;
+  --sun:#f4b63f; --sunsoft:#fdf1d3; --water:#d6edf1;
+  --t1:#1f7a4d; --t2:#5f9d2b; --t3:#d9960a; --t4:#e07a1f; --t5:#c8452c;
+  --high:#c8452c; --inter:#d9960a; --basic:#3b7fc9; --goodsoft:#e4f0ea; --goodink:#0f3d2e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+body { font-family: "Public Sans", sans-serif; color: var(--ink); font-feature-settings: "tnum"; -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; }
+#bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f6f8fb 0%, #f6f8fb 38%, #f9f1e1 78%, #fbecd0 100%); }
+.scene { position: absolute; inset: 0; }
+.abs { position: absolute; }
+
+/* headline: one place to read */
+#hl { position: absolute; left: 0; right: 0; top: 92px; height: 110px; }
+#hl .h { position: absolute; left: 0; right: 0; text-align: center; font-weight: 600; font-size: 78px; line-height: 110px; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+em { font-style: normal; color: var(--accent); }
+
+/* scene 1: the state's report */
+#title { left: 0; right: 0; top: 430px; text-align: center; font-weight: 800; font-size: 168px; letter-spacing: -0.035em; line-height: 200px; }
+#sheet { left: 210px; top: 250px; width: 1500px; }
+.jrow { position: absolute; left: 0; width: 1500px; height: 74px; background: #fff; border-bottom: 2px solid var(--line); display: flex; align-items: center; padding: 0 20px 0 34px; font-size: 25px; color: var(--ink2); white-space: nowrap; overflow: hidden; }
+.jrow .code { width: 140px; flex: none; color: var(--ink3); font-weight: 500; }
+.jrow .lvl { width: 200px; flex: none; font-weight: 700; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
+.jrow .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; transform-origin: left center; }
+
+/* scene 2: plain English, then the meter */
+.prow { position: absolute; left: 310px; width: 1300px; height: 150px; background: #fff; border-radius: 18px; border: 1px solid var(--line2); box-shadow: 0 2px 4px rgba(20,51,92,.06), 0 24px 48px -20px rgba(20,51,92,.28); overflow: hidden; }
+.prow .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 16px; }
+.prow .lvl { position: absolute; left: 56px; top: 26px; font-weight: 700; font-size: 22px; letter-spacing: .08em; text-transform: uppercase; }
+.prow .txt { position: absolute; left: 56px; top: 60px; font-weight: 700; font-size: 56px; letter-spacing: -0.015em; color: var(--ink); white-space: nowrap; }
+.prow u { text-decoration: none; position: relative; display: inline-block; }
+.prow u i { position: absolute; left: -4px; right: -4px; bottom: 2px; height: 14px; border-radius: 4px; opacity: .32; transform-origin: left center; z-index: -1; }
+.prow .txt { z-index: 0; }
+.pdot { position: absolute; width: 30px; height: 30px; border-radius: 50%; margin: -15px 0 0 -15px; }
+.meter svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.meter .track { fill: none; stroke: var(--line); stroke-width: 10; }
+.meter .arc { fill: none; stroke-width: 10; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.meter .plate { fill: #fff; stroke: var(--line2); stroke-width: 1.5; }
+.meter .rim { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.meter .num { font: 800 54px/1 "Public Sans"; fill: var(--ink); text-anchor: middle; }
+.meter .of { font: 600 11px/1 "Public Sans"; fill: var(--ink3); text-anchor: middle; letter-spacing: .14em; }
+.verdict { position: absolute; white-space: nowrap; font-weight: 800; font-size: 50px; line-height: 1.15; padding: 18px 40px; border-radius: 26px; color: var(--ink); }
+
+/* scene 3: search */
+#sbar { left: 510px; top: 262px; width: 900px; height: 100px; border-radius: 999px; border: 3px solid var(--brand); background: #fff; box-shadow: 9px 10px 0 var(--brand); }
+#sbar svg { position: absolute; left: 34px; top: 30px; width: 36px; height: 36px; color: var(--ink2); }
+#stext { position: absolute; left: 92px; top: 0; line-height: 94px; font-size: 38px; color: var(--ink); white-space: pre; }
+#sph { position: absolute; left: 92px; top: 0; line-height: 94px; font-size: 38px; color: var(--ink3); }
+#caret { position: absolute; top: 26px; width: 3px; height: 44px; background: var(--brand); }
+#panel { left: 510px; top: 386px; width: 900px; background: #fff; border: 1px solid var(--line2); border-radius: 18px; box-shadow: 0 2px 4px rgba(20,51,92,.06), 0 24px 48px -20px rgba(20,51,92,.28); overflow: hidden; }
+.rrow { position: relative; height: 128px; display: flex; align-items: center; gap: 24px; padding: 0 30px; border-bottom: 1px solid var(--line); }
+.rrow .dot { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 25px; color: #fff; flex: none; }
+.rrow .nm { font-weight: 600; font-size: 31px; display: block; }
+.rrow .sub { font-size: 23px; color: var(--ink3); display: block; margin-top: 2px; }
+.rrow .say { font-size: 23px; font-weight: 600; color: var(--ink2); display: block; margin-top: 2px; }
+#pname { left: 310px; top: 236px; font-weight: 800; font-size: 76px; letter-spacing: -0.02em; white-space: nowrap; }
+#paddr { left: 314px; top: 338px; font-size: 30px; color: var(--ink2); white-space: nowrap; display: flex; align-items: center; gap: 18px; }
+.chip { display: inline-block; font-size: 22px; font-weight: 600; color: var(--ink2); background: var(--bg2); border-radius: 999px; padding: 6px 18px; }
+#ticket { background: #fff; border: 1px solid var(--line2); border-radius: 18px; box-shadow: 0 2px 4px rgba(20,51,92,.06), 0 24px 48px -20px rgba(20,51,92,.28); overflow: hidden; }
+#ticket .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--t1); }
+#tq { left: 64px; top: 44px; font-size: 30px; font-weight: 500; color: var(--ink2); }
+#tv { left: 64px; top: 88px; font-size: 92px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; display: flex; align-items: center; gap: 26px; }
+#tv i { width: 30px; height: 30px; border-radius: 50%; background: var(--t1); display: inline-block; }
+#tmet { left: 64px; top: 226px; font-size: 24px; font-weight: 600; color: var(--goodink); background: var(--goodsoft); border-radius: 999px; padding: 8px 20px; }
+#tl1 { left: 64px; top: 296px; font-size: 32px; font-weight: 700; white-space: nowrap; }
+#tl2 { left: 64px; top: 350px; font-size: 32px; color: var(--ink2); white-space: nowrap; }
+
+/* scene 4: three levels */
+.lcard { position: absolute; top: 300px; width: 520px; height: 470px; background: #fff; border-radius: 18px; border: 1px solid var(--line2); box-shadow: 0 2px 4px rgba(20,51,92,.06), 0 24px 48px -20px rgba(20,51,92,.28); overflow: hidden; }
+.lcard .top { position: absolute; left: 0; right: 0; top: 0; height: 14px; transform-origin: center top; }
+.lcard .pill { position: absolute; left: 44px; top: 56px; font-weight: 700; font-size: 25px; letter-spacing: .06em; text-transform: uppercase; display: flex; align-items: center; gap: 14px; }
+.lcard .pill i { width: 20px; height: 20px; border-radius: 5px; display: inline-block; }
+.lcard .ex { position: absolute; left: 44px; right: 40px; top: 116px; font-weight: 700; font-size: 44px; line-height: 1.16; letter-spacing: -0.015em; }
+.lcard .ds { position: absolute; left: 44px; right: 40px; top: 334px; font-size: 27px; line-height: 1.32; color: var(--ink2); }
+#fixed { left: 754px; top: 800px; font-size: 30px; font-weight: 700; color: var(--goodink); background: var(--goodsoft); border: 2px solid #b9d9c8; border-radius: 999px; padding: 12px 28px; white-space: nowrap; }
+
+/* scene 5: map */
+#mapcard { left: 110px; top: 226px; width: 880px; height: 824px; border-radius: 18px; border: 1px solid #bfdde3; background: radial-gradient(110% 80% at 12% 78%, #c4e4ec 0%, #d6edf1 45%, #eaf5f3 100%); box-shadow: 0 1px 2px rgba(20,51,92,.05), 0 8px 24px -12px rgba(20,51,92,.18); }
+#map { left: 30px; top: 22px; width: 820px; height: 791px; }
+#map path { stroke: #fff; stroke-width: 1.1; stroke-linejoin: round; }
+#count { left: 1080px; top: 300px; font-weight: 800; font-size: 190px; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
+#countl { left: 1088px; top: 496px; font-size: 40px; font-weight: 500; color: var(--ink2); white-space: nowrap; }
+.stat { position: absolute; left: 1088px; font-size: 38px; color: var(--ink2); white-space: nowrap; }
+.stat b { color: var(--ink); font-weight: 800; display: inline-block; width: 178px; }
+
+/* scenes 6 and 7: ethos and signature */
+#beach { left: 0; top: 760px; width: 1920px; height: 320px; }
+#beach svg { width: 100%; height: 100%; display: block; }
+#ethos { left: 0; right: 0; top: 330px; text-align: center; font-weight: 800; font-size: 124px; letter-spacing: -0.03em; line-height: 160px; white-space: nowrap; }
+#ethos span { display: inline-block; }
+#logo { left: 410px; top: 296px; width: 1100px; height: 186px; }
+#logo svg { width: 100%; height: 100%; display: block; }
+#url { left: 0; right: 0; top: 540px; text-align: center; font-size: 52px; font-weight: 600; color: var(--ink2); letter-spacing: .005em; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+
+  <div class="scene" id="s1">
+    <div class="abs" id="sheet"></div>
+    <div class="abs" id="title">Would you <em>eat here?</em></div>
+  </div>
+
+  <div class="scene" id="s2">
+    <div id="prows"></div>
+    <div class="abs meter" id="m2" style="left:735px;top:300px;width:450px;height:450px"></div>
+    <div class="verdict" id="v2" style="background:var(--t2)">Yes — looks good</div>
+    <div id="pdots"></div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div class="abs" id="sbar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <div id="sph">Restaurant name or street</div><div id="stext"></div><div id="caret"></div>
+    </div>
+    <div class="abs" id="panel"></div>
+    <div class="abs" id="pname">Tacos del Faro</div>
+    <div class="abs" id="paddr">214 Gulfview Ave, Tampa, FL <span class="chip">Food truck</span></div>
+    <div class="abs" id="ticket">
+      <div class="edge"></div>
+      <div class="abs" id="tq">Would you eat here?</div>
+      <div class="abs" id="tv"><i></i>Yes — dig in</div>
+      <div class="abs" id="tmet">Met inspection standards</div>
+      <div class="abs" id="tl1">0 high-priority items · 2 items in all</div>
+      <div class="abs" id="tl2">A consistently strong inspection record.</div>
+      <div class="abs meter" id="m3" style="left:930px;top:66px;width:300px;height:300px"></div>
+    </div>
+  </div>
+
+  <div class="scene" id="s4">
+    <div id="lcards"></div>
+    <div class="abs" id="fixed">✓ Fixed on the spot</div>
+  </div>
+
+  <div class="scene" id="s5">
+    <div class="abs" id="mapcard"><div class="abs" id="map"></div></div>
+    <div class="abs" id="count">0</div>
+    <div class="abs" id="countl">places to look up</div>
+    <div class="stat" style="top:640px"><b>54,501</b>restaurants</div>
+    <div class="stat" style="top:710px"><b>12,633</b>food trucks, trailers and carts</div>
+    <div class="stat" style="top:780px"><b>9,791</b>markets and bakeries</div>
+  </div>
+
+  <div class="scene" id="s6">
+    <div class="abs" id="beach"></div>
+    <div class="abs" id="ethos"><span id="e1">We inform.</span> <span id="e2"><em>We don't bash.</em></span></div>
+    <div class="abs" id="logo"></div>
+    <div class="abs" id="url">wouldyoueathere.com</div>
+  </div>
+
+  <div id="hl"></div>
+</div>
+
+<script>
+"use strict";
+// ---------------------------------------------------------------- timing
+const FPS = 60, DURATION = 27.6;
+// Cuts between scenes. A cut with a duration is finished in compose.py with
+// the Cinetic compositor: track A keeps the outgoing scene, track B shows
+// the incoming one and track H carries the headline on a clear ground.
+const CUTS = [
+  { t: 3.6,  dur: 0.5,  fx: "bands"  },   // officialese -> plain English
+  { t: 9.0,  dur: 0.45, fx: "split"  },   // the answer opens onto the search
+  { t: 13.8, dur: 0,    fx: "cut"    },   // result -> the three levels
+  { t: 17.4, dur: 0.3,  fx: "coarse" },   // levels -> all of Florida
+  { t: 22.2, dur: 0,    fx: "cut"    },   // map -> ethos and signature
+];
+const HEADLINES = [
+  [1.5, 3.72, "The answer is in the state's reports."],
+  [3.85, 6.35, "We put them in <em>plain English.</em>"],
+  [6.5, 9.06, "And give you a straight answer."],
+  [9.22, 11.86, "Search any place in Florida."],
+  [12.0, 13.8, "Know before you order."],
+  [13.86, 17.42, "Not every violation is a big deal."],
+  [17.58, 19.9, "All 67 Florida counties."],
+  [20.04, 22.2, "Checked against state files twice a day."],
+];
+
+// ---------------------------------------------------------------- helpers
+const $ = (q) => document.querySelector(q);
+const cl = (x) => Math.max(0, Math.min(1, x));
+const p = (t, a, b) => cl((t - a) / (b - a));
+const lerp = (a, b, m) => a + (b - a) * m;
+const eo3 = (x) => 1 - Math.pow(1 - x, 3);
+const eo5 = (x) => 1 - Math.pow(1 - x, 5);
+const ei3 = (x) => x * x * x;
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const fmt = (n) => Math.round(n).toLocaleString("en-US");
+const css = (el, o) => { for (const k in o) el.style[k] = o[k]; };
+const LVL = { high: ["High priority", "var(--high)"], inter: ["Intermediate", "var(--inter)"], basic: ["Basic", "var(--basic)"] };
+
+function meterSVG() {
+  return '<svg viewBox="0 0 200 200"><circle class="track" cx="100" cy="100" r="90"/>' +
+    '<circle class="arc" cx="100" cy="100" r="90" stroke-dasharray="565.5" stroke-dashoffset="565.5"/>' +
+    '<circle class="plate" cx="100" cy="100" r="76"/><circle class="rim" cx="100" cy="100" r="60"/>' +
+    '<text class="num" x="100" y="112">0</text><text class="of" x="100" y="136">OUT OF 100</text></svg>';
+}
+function setMeter(el, score, color) {
+  const arc = el.querySelector(".arc");
+  arc.setAttribute("stroke-dashoffset", (565.5 * (1 - score / 100)).toFixed(2));
+  arc.style.stroke = color;
+  arc.style.opacity = score > 0.4 ? 1 : 0;
+  el.querySelector(".num").textContent = Math.round(score);
+}
+
+// ---------------------------------------------------------------- content
+// Staged lines written in the register of a state report. Not real records.
+const JARGON = [
+  ["08B-38-4", "basic", "Stored food not covered in walk-in cooler."],
+  ["22-20-4", "inter", "Encrusted material on can opener blade."],
+  ["03A-02-4", "high", "Time/temperature control for safety food cold held at greater than 41 degrees Fahrenheit."],
+  ["36-73-4", "basic", "Floor soiled/has accumulation of debris under cooking equipment."],
+  ["10-07-4", "basic", "In-use utensil stored in standing water less than 135 degrees Fahrenheit."],
+  ["31B-03-4", "inter", "No paper towels or mechanical hand drying device provided at handwash sink."],
+  ["14-11-4", "basic", "Equipment in poor repair. Reach-in cooler gasket torn."],
+  ["36-22-4", "basic", "Floor tiles cracked, broken or in disrepair."],
+  ["29-49-4", "basic", "Standing water in bottom of reach-in cooler."],
+  ["24-05-4", "basic", "Clean glasses, cups, utensils, pots and pans not stored inverted."],
+  ["12A-13-4", "high", "Employee failed to wash hands before putting on new set of gloves."],
+];
+const PICK = [2, 5, 7];
+const PLAIN = [
+  ["high", "The cheese was <u>too warm.</u>"],
+  ["inter", "<u>No paper towels</u> at the hand-wash sink."],
+  ["basic", "A <u>cracked</u> floor tile."],
+];
+// Invented places for the staged search. Any match with a real business is unintended.
+const RESULTS = [
+  ["81", "var(--t2)", "var(--ink)", "Taco Sandpiper", "88 Harbor Row · St. Petersburg", "Yes — looks good"],
+  ["94", "var(--t1)", "#fff", "Tacos del Faro", "214 Gulfview Ave · Tampa · Food truck", "Yes — dig in"],
+  ["68", "var(--t3)", "var(--ink)", "Taco Mangrove Cantina", "1570 Canal St · Fort Myers", "Probably — skim the notes"],
+  ["90", "var(--t1)", "#fff", "Taco Heron", "9 Pier Walk · Sarasota · Takeout / counter", "Yes — dig in"],
+];
+const LEVELS = [
+  ["high", "Raw chicken stored above ready-to-eat salad.", "The ones that matter most. Food temperature, hand washing, pests."],
+  ["inter", "No paper towels at the hand-wash sink.", "One step removed from the food itself."],
+  ["basic", "A cracked floor tile or a wet mop left in a bucket.", "Housekeeping and upkeep. Rarely a reason to worry."],
+];
+
+// ---------------------------------------------------------------- build
+const R = {};
+function build(assets) {
+  // scene 1
+  const sheet = $("#sheet"); R.jrows = [];
+  for (let i = 0; i < 44; i++) {
+    const [code, lvl, text] = JARGON[(i + 3) % JARGON.length];
+    const d = document.createElement("div"); d.className = "jrow";
+    d.innerHTML = `<span class="bar" style="background:${LVL[lvl][1]}"></span><span class="code">${code}</span><span class="lvl">${LVL[lvl][0]}</span><span class="tx">${text}</span>`;
+    d.style.top = i * 74 + "px"; sheet.appendChild(d);
+    R.jrows.push({ el: d, bar: d.querySelector(".bar"), lv: d.querySelector(".lvl"), lvl, i });
+  }
+  // scene 2
+  R.prows = PLAIN.map(([lvl, text], k) => {
+    const d = document.createElement("div"); d.className = "prow"; d.style.top = 286 + k * 222 + "px";
+    d.innerHTML = `<span class="bar" style="background:${LVL[lvl][1]}"></span><span class="lvl" style="color:${LVL[lvl][1]}">${LVL[lvl][0]}</span><span class="txt">${text}</span>`;
+    $("#prows").appendChild(d);
+    const dot = document.createElement("div"); dot.className = "pdot"; dot.style.background = LVL[lvl][1]; $("#pdots").appendChild(dot);
+    const mark = document.createElement("i"); mark.style.background = LVL[lvl][1]; d.querySelector("u").appendChild(mark);
+    return { el: d, dot, mark, y: 286 + k * 222 + 75 };
+  });
+  $("#m2").innerHTML = meterSVG(); $("#m3").innerHTML = meterSVG();
+  // scene 3
+  R.rrows = RESULTS.map(([s, bg, fg, nm, sub, say]) => {
+    const d = document.createElement("div"); d.className = "rrow";
+    d.innerHTML = `<span class="dot" style="background:${bg};color:${fg}">${s}</span><span><span class="nm">${nm}</span><span class="sub">${sub}</span><span class="say">${say}</span></span>`;
+    $("#panel").appendChild(d); return d;
+  });
+  // scene 4
+  R.lcards = LEVELS.map(([lvl, ex, ds], k) => {
+    const d = document.createElement("div"); d.className = "lcard"; d.style.left = 140 + k * 560 + "px";
+    d.innerHTML = `<span class="top" style="background:${LVL[lvl][1]}"></span><span class="pill" style="color:${LVL[lvl][1]}"><i style="background:${LVL[lvl][1]}"></i>${LVL[lvl][0]}</span><div class="ex">${ex}</div><div class="ds">${ds}</div>`;
+    $("#lcards").appendChild(d); return { el: d, top: d.querySelector(".top") };
+  });
+  // scene 5
+  $("#map").innerHTML = assets.map;
+  const svg = $("#map svg"); svg.style.width = "100%"; svg.style.height = "100%"; svg.style.overflow = "visible";
+  R.counties = [...svg.querySelectorAll("path")].map((el) => {
+    const b = el.getBBox(); const cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+    return { el, cx, cy, fill: el.dataset.f, k: cx * 0.55 + cy };   // sweep from the Panhandle to the Keys
+  });
+  const ks = R.counties.map((c) => c.k), k0 = Math.min(...ks), k1 = Math.max(...ks);
+  R.counties.forEach((c) => { c.o = (c.k - k0) / (k1 - k0); c.el.style.transformOrigin = c.cx + "px " + c.cy + "px"; });
+  // scenes 6 and 7
+  $("#beach").innerHTML = assets.scene; $("#logo").innerHTML = assets.logo;
+  const bs = $("#beach svg"); bs.setAttribute("preserveAspectRatio", "xMidYMax slice");
+  R.sun = [...bs.querySelectorAll("circle")];
+  // headlines
+  R.hl = HEADLINES.map(([a, b, html]) => { const d = document.createElement("div"); d.className = "h"; d.innerHTML = html; $("#hl").appendChild(d); return { el: d, a, b }; });
+  R.scenes = ["#s1", "#s2", "#s3", "#s4", "#s5", "#s6"].map($);
+}
+
+// ---------------------------------------------------------------- scenes
+function scene1(t) {
+  // The page is already moving. It brakes under the question.
+  const run = eo5(p(t, 0, 1.55));
+  const off = (1 - run) * 2220;                       // 30 rows of travel
+  const speed = (1 - eo5(p(t + 1 / 120, 0, 1.55)) - (1 - eo5(p(t - 1 / 120, 0, 1.55)))) * 2220 * -1; // px per frame
+  const sheet = $("#sheet");
+  css(sheet, { transform: `translateY(${(-2220 + off).toFixed(2)}px)`, filter: speed > 1.5 ? `blur(${Math.min(9, speed * 0.16).toFixed(2)}px)` : "none" });
+  const tOut = p(t, 1.22, 1.5);
+  css($("#title"), { opacity: 1 - eo3(tOut), transform: `translateY(${-26 * ei3(tOut)}px) scale(${1 - 0.03 * ei3(tOut)})` });
+  const sharp = eo3(p(t, 1.3, 1.7));
+  const pick = eo3(p(t, 2.25, 2.6));
+  for (const r of R.jrows) {
+    const k = r.i - 30;                                // rows 30..40 rest on screen
+    const chosen = PICK.includes(k);
+    const kk = PICK.indexOf(k);
+    const mine = chosen ? eo3(p(t, 2.25 + kk * 0.13, 2.6 + kk * 0.13)) : 0;
+    r.el.style.opacity = (lerp(0.2, 1, sharp) * (k < 0 ? 1 - sharp : 1) * (chosen ? 1 : lerp(1, 0.3, pick))).toFixed(3);
+    r.bar.style.transform = `scaleX(${chosen ? mine : 0})`;
+    r.lv.style.color = chosen && mine > 0.5 ? LVL[r.lvl][1] : "var(--ink3)";
+    r.el.style.color = chosen && mine > 0.5 ? "var(--ink)" : "var(--ink2)";
+  }
+}
+
+const M2 = { x: 960, y: 525, r: 202.5 };   // ring centre and radius on stage
+function scene2(t) {
+  // Plain English first. Then each note becomes part of one answer.
+  const gather = p(t, 6.2, 6.95);
+  R.prows.forEach((r, k) => {
+    const inn = eo3(p(t, 3.75 + k * 0.07, 4.2 + k * 0.07));
+    const g = eio(p(t, 6.2 + k * 0.07, 6.62 + k * 0.07));
+    css(r.el, { opacity: (1 - g).toFixed(3), transform: `translateX(${(-g * 80).toFixed(1)}px) scale(${1 - 0.06 * g})`, display: g >= 1 ? "none" : "block" });
+    r.el.querySelector(".txt").style.transform = `translateX(${(1 - inn) * 26}px)`;
+    // a second look at each line: the part that matters is marked in its level colour
+    r.mark.style.transform = `scaleX(${eo3(p(t, 4.62 + k * 0.42, 4.9 + k * 0.42))})`;
+    // the level colour leaves the row and joins the ring at twelve o'clock
+    const f = eio(p(t, 6.28 + k * 0.09, 6.92 + k * 0.09));
+    const x0 = 318, y0 = r.y, x1 = M2.x, y1 = M2.y - M2.r;
+    const bx = lerp(x0, x1, f), by = lerp(y0, y1, f) - Math.sin(f * Math.PI) * (150 - k * 60);
+    const s = lerp(1, 0.72, f);
+    css(r.dot, { left: bx + "px", top: by + "px", transform: `scale(${s})`, opacity: t < 6.28 + k * 0.09 || f >= 1 ? 0 : 1 });
+  });
+  const m = $("#m2");
+  const mi = eo3(p(t, 6.55, 7.0));
+  css(m, { opacity: mi, transform: `scale(${lerp(0.82, 1, mi)})` });
+  const sweep = eo3(p(t, 6.95, 8.0));
+  setMeter(m, 83 * sweep, "var(--t2)");
+  const v = $("#v2"); const vi = p(t, 7.92, 8.22);
+  css(v, { left: "960px", top: "800px", opacity: cl(vi * 4), transform: `translateX(-50%) scale(${lerp(0.7, 1, back(vi))})` });
+}
+
+function scene3(t) {
+  const word = "taco", keys = [9.78, 9.92, 10.08, 10.22];
+  const n = keys.filter((k) => t >= k).length;
+  $("#stext").textContent = word.slice(0, n);
+  $("#sph").style.opacity = n ? 0 : 1;
+  const open = t >= 12.0;
+  const go = p(t, 11.9, 12.32), g = eo5(go);
+  $("#caret").style.left = 92 + [0, 12.5, 34, 52.5, 75.5][n] + 2 + "px";
+  $("#caret").style.opacity = (Math.floor(t * 60 / 32) % 2 === 0 || (t > 9.7 && t < 10.5)) && !open ? 1 : 0;
+  const inn = eo3(p(t, 9.0, 9.5));
+  const out = eo3(p(t, 11.9, 12.08));
+  css($("#sbar"), { opacity: 1 - out, transform: `translateY(${(1 - inn) * 18 - out * 40}px)` });
+  const pin = eo3(p(t, 10.36, 10.62));
+  css($("#panel"), { opacity: pin * (1 - out), transform: `translateY(${(1 - pin) * -18 - out * 26}px)`, clipPath: `inset(0 0 ${(1 - pin) * 100}% 0 round 18px)` });
+  R.rrows.forEach((r, k) => {
+    const ri = eo3(p(t, 10.42 + k * 0.06, 10.72 + k * 0.06));
+    r.style.opacity = ri; r.style.transform = `translateY(${(1 - ri) * 14}px)`;
+    const act = k === 1 ? eo3(p(t, 11.15, 11.3)) : 0;
+    const press = k === 1 ? Math.sin(p(t, 11.66, 11.9) * Math.PI) : 0;
+    r.style.background = act ? `rgba(230,237,247,${act})` : "#fff";
+    r.style.boxShadow = act ? `inset ${6 * act}px 0 0 var(--brand)` : "none";
+    if (k === 1) r.style.transform += ` scale(${1 - 0.018 * press})`;
+  });
+  // the chosen row becomes the place's own page
+  const a = { x: 510, y: 515, w: 900, h: 128 }, b = { x: 310, y: 420, w: 1300, h: 440 };
+  const tk = $("#ticket");
+  css(tk, { position: "absolute", left: lerp(a.x, b.x, g) + "px", top: lerp(a.y, b.y, g) + "px", width: lerp(a.w, b.w, g) + "px", height: lerp(a.h, b.h, g) + "px", opacity: cl(go * 5) });
+  const ci = eo3(p(t, 11.98, 12.3));
+  for (const [id, d] of [["#tq", 0], ["#tv", 0.04], ["#tmet", 0.1], ["#tl1", 0.15], ["#tl2", 0.2]]) {
+    const e = eo3(p(t, 12.0 + d, 12.28 + d)); css($(id), { opacity: e, transform: `translateX(${(1 - e) * 22}px)` });
+  }
+  css($("#pname"), { opacity: ci, transform: `translateY(${(1 - ci) * 20}px)` });
+  const ai = eo3(p(t, 12.16, 12.5)); css($("#paddr"), { opacity: ai, transform: `translateY(${(1 - ai) * 14}px)` });
+  const m = $("#m3"); const mi = eo3(p(t, 12.14, 12.5)); css(m, { opacity: mi, transform: `scale(${lerp(0.8, 1, mi)})` });
+  setMeter(m, 94 * eo3(p(t, 12.3, 13.15)), "var(--t1)");
+}
+
+function scene4(t) {
+  R.lcards.forEach((c, k) => {
+    const e = eo5(p(t, 13.8 + k * 0.1, 14.3 + k * 0.1));
+    const lift = k === 0 ? Math.sin(p(t, 15.3, 15.9) * Math.PI) : 0;
+    const dim = k === 2 ? eo3(p(t, 16.45, 16.8)) : 0;
+    css(c.el, { opacity: (cl(e * 2.5) * lerp(1, 0.5, dim)).toFixed(3), transform: `translateY(${(1 - e) * 150 - lift * 16}px) scale(${1 + 0.035 * lift})` });
+    c.top.style.transform = `scaleY(${1 + (k === 0 ? 1.4 * lift : 0)})`;
+  });
+  const f = p(t, 15.95, 16.22);
+  css($("#fixed"), { opacity: cl(f * 4), transform: `scale(${lerp(0.6, 1, back(f))}) rotate(${lerp(-7, -2.5, eo3(f))}deg)` });
+}
+
+function scene5(t) {
+  const sweep = p(t, 17.55, 19.3);
+  for (const c of R.counties) {
+    const e = p(sweep, c.o * 0.82, c.o * 0.82 + 0.18);
+    c.el.style.fill = e > 0 ? c.fill : "#dfe7ef";
+    // checked twice a day: two more passes run down the state
+    let again = 0;
+    for (const t0 of [20.08, 21.0]) { const w = p(p(t, t0, t0 + 0.85), c.o * 0.8, c.o * 0.8 + 0.2); if (w > 0 && w < 1) again = Math.sin(w * Math.PI); }
+    c.el.style.transform = `scale(${e > 0 && e < 1 ? 1 + 0.16 * Math.sin(e * Math.PI) : 1 + 0.12 * again})`;
+    c.el.style.filter = again > 0 ? `brightness(${1 + 0.28 * again})` : "none";
+  }
+  const ci = eo3(p(t, 17.5, 17.9));
+  css($("#count"), { opacity: ci }); css($("#countl"), { opacity: ci });
+  $("#count").textContent = fmt(79453 * eo5(p(t, 17.55, 19.3)));
+  document.querySelectorAll(".stat").forEach((s, k) => {
+    const e = eo3(p(t, 19.15 + k * 0.16, 19.5 + k * 0.16)); css(s, { opacity: e, transform: `translateX(${(1 - e) * 26}px)` });
+  });
+}
+
+function scene6(t) {
+  const rise = eo5(p(t, 22.2, 23.0));
+  css($("#beach"), { transform: `translateY(${(1 - rise) * 330}px)` });
+  const sun = eo3(p(t, 22.3, 25.4));
+  R.sun.forEach((c) => c.setAttribute("cy", 140 - sun * 26 + (1 - rise) * 40));
+  const a = eo3(p(t, 22.26, 22.56)), b = eo3(p(t, 22.9, 23.2)), out = ei3(p(t, 24.44, 24.62));
+  css($("#e1"), { opacity: a * (1 - out), transform: `translateY(${(1 - a) * 26 - out * 30}px)`, filter: a < 1 ? `blur(${(1 - a) * 5}px)` : "none" });
+  css($("#e2"), { opacity: b * (1 - out), transform: `translateX(${(1 - b) * 22}px) translateY(${-out * 30}px)`, filter: b < 1 ? `blur(${(1 - b) * 5}px)` : "none" });
+  const li = p(t, 24.6, 25.05);
+  css($("#logo"), { opacity: cl(li * 3.5), transform: `scale(${lerp(0.9, 1, back(eo3(li)))})` });
+  const ui = eo3(p(t, 25.1, 25.45));
+  css($("#url"), { opacity: ui, transform: `translateY(${(1 - ui) * 14}px)` });
+}
+
+function headline(t) {
+  for (const h of R.hl) {
+    const on = t >= h.a && t < h.b;
+    if (!on) { h.el.style.display = "none"; continue; }
+    const i = eo3(p(t, h.a, h.a + 0.2)), o = ei3(p(t, h.b - 0.13, h.b));
+    css(h.el, { display: "block", opacity: (i * (1 - o)).toFixed(3), transform: `translate(${((1 - i) * 18).toFixed(2)}px, ${(-o * 12).toFixed(2)}px)`, filter: i < 1 ? `blur(${((1 - i) * 5).toFixed(2)}px)` : "none" });
+  }
+}
+
+const FN = [scene1, scene2, scene3, scene4, scene5, scene6];
+// track: "full" preview, "A" outgoing plate, "B" incoming plate, "H" headline only
+window.seek = function (t, track = "full") {
+  let idx = 0;
+  for (const c of CUTS) if (t >= (track === "B" ? c.t : c.t + c.dur)) idx++;
+  const onlyH = track === "H";
+  $("#bg").style.display = onlyH ? "none" : "block";
+  R.scenes.forEach((s, k) => { s.style.display = !onlyH && k === idx ? "block" : "none"; });
+  if (!onlyH) FN[idx](t);
+  $("#hl").style.display = track === "A" || track === "B" ? "none" : "block";
+  headline(t);
+};
+window.FILM = { FPS, DURATION, CUTS };
+window.init = async function (assets) { build(assets); await document.fonts.load('800 100px "Public Sans"'); await document.fonts.ready; window.seek(0); };
+</script>
+</body>
+</html>
