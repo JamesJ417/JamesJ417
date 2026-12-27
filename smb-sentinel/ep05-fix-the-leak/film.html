@@ -12,7 +12,7 @@ body { font-family: "Hanken", sans-serif; -webkit-font-smoothing: antialiased; }
 #stage, .scene, .fill { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
 .abs { position: absolute; }
 .day { background: #f6f3ea; } .night { background: #0d1b31; color: #f4f0e5; }
-#mask { position: absolute; left: 0; top: 0; width: 1080px; height: 420px; background: linear-gradient(180deg, #f6f3ea 0, #f6f3ea 372px, rgba(246,243,234,0) 420px); }
+#mask { position: absolute; left: 0; top: -80px; width: 1080px; height: 500px; background: linear-gradient(180deg, #f6f3ea 0, #f6f3ea 452px, rgba(246,243,234,0) 500px); }
 #hl { position: absolute; left: 0; right: 0; top: 250px; height: 110px; }
 #hl .h { position: absolute; left: 0; right: 0; text-align: center; font-family: "Newsreader"; font-weight: 420; font-size: 88px; line-height: 110px; letter-spacing: -0.022em; white-space: nowrap; }
 .row { position: absolute; left: 90px; width: 900px; height: 260px; border-radius: 30px; background: #162a4a; border: 3px solid #2a3d5e; }
@@ -39,6 +39,7 @@ body { font-family: "Hanken", sans-serif; -webkit-font-smoothing: antialiased; }
   </div>
   <div id="hl"></div>
 </div>
+<script src="../cover.js"></script>
 <script>
 "use strict";
 const FPS = 60, W = 1080, H = 1920, B = 28 / 60;    // 128.6 beats per minute
@@ -178,6 +179,7 @@ window.seek = function (t, track = "full") {
   $("#hl").style.display = track === "A" || track === "B" ? "none" : "block";
   headline(t);
 };
+window.installCover({ start: 6 * B, end: 9 * B, hl: 9 * B, hook: ["More leads", "won’t fix this."], shot: [0.76, 466], fit: 1 });
 window.FILM = { FPS, DURATION, CUTS, W, H };
 window.init = async function () { await Promise.all([document.fonts.load('600 40px "Hanken"'), document.fonts.load('420 80px "Newsreader"'), $("#logo").decode()]); await document.fonts.ready; build(); window.seek(0); };
 </script>

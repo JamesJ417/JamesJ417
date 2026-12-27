@@ -54,6 +54,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("work"); ap.add_argument("out")
     ap.add_argument("--size", default="1080x1920"); ap.add_argument("--seconds", type=float, required=True)
+    ap.add_argument("--start", type=float, default=0, help="film time of the first exported frame; cut times stay in film time")
     ap.add_argument("--cut", action="append", default=[]); ap.add_argument("--crf", type=int, default=15)
     o = ap.parse_args()
     cuts = [c.split(":") for c in o.cut]
@@ -62,7 +63,8 @@ if __name__ == "__main__":
          "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1", "-c:v", "libx264", "-preset", "slow", "-crf", str(o.crf),
          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-movflags", "+faststart", o.out],
         stdin=subprocess.PIPE)
-    for f in range(round(o.seconds * FPS)):
+    first = round(o.start * FPS)
+    for f in range(first, first + round(o.seconds * FPS)):
         enc.stdin.write(frame(o.work, f, cuts).tobytes())
     enc.stdin.close()
     sys.exit(enc.wait())

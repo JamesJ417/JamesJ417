@@ -93,6 +93,7 @@ em { font-style: normal; color: #b06c0a; }
   </div>
   <div id="hl"></div>
 </div>
+<script src="../cover.js"></script>
 <script>
 "use strict";
 const FPS = 60, DURATION = 24.0, W = 1080, H = 1920;
@@ -172,7 +173,7 @@ function scene1(t) {
     const n = p(t, tc + 0.32, tc + 0.58); css(it.no, { opacity: cl(n * 4), transform: `scale(${lerp(0.5, 1, back(n))})` });
     const ch = p(t, T + 2.74, T + 3.0); css(it.chip, { opacity: cl(ch * 4), transform: `scale(${lerp(0.5, 1, back(ch))})` });
   }
-  gate("#s1", p(t, 0.42, 0.7), flash, 0);
+  gate("#s1", 1, flash, 0);
 }
 
 function scene2(t) {
@@ -235,6 +236,7 @@ window.seek = function (t, track = "full") {
   $("#hl").style.display = track === "A" || track === "B" ? "none" : "block";
   headline(t);
 };
+window.installCover({ start: 0.6, end: 2.0, hl: 1.95, hook: ["Don’t paste", "this into AI."], shot: [0.82, 357], fit: 1 });
 window.FILM = { FPS, DURATION, CUTS, W, H };
 window.init = async function () { build(); await Promise.all([document.fonts.load('600 40px "Hanken"'), document.fonts.load('420 80px "Newsreader"'), ...[...document.images].map((i) => i.decode())]); await document.fonts.ready; window.seek(0); };
 </script>

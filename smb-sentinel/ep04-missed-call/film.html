@@ -101,6 +101,7 @@ body { font-family: "Hanken", sans-serif; color: var(--fg); -webkit-font-smoothi
   </div>
   <div id="hl"></div>
 </div>
+<script src="../cover.js"></script>
 <script>
 "use strict";
 const FPS = 60, DURATION = 24.0, W = 1080, H = 1920;
@@ -243,6 +244,7 @@ window.seek = function (t, track = "full") {
   $("#hl").style.display = track === "A" || track === "B" ? "none" : "block";
   headline(t);
 };
+window.installCover({ start: 0, end: 4 * B, hl: 4 * B, hook: ["8:47 PM.", "You’re closed."], ground: "amber", shot: [0.8, 246, (t) => 108 * (1 - eio(p(t, .35, 1.75)))], fit: 0.98 });
 window.FILM = { FPS, DURATION, CUTS, W, H };
 window.init = async function () { await Promise.all([document.fonts.load('600 40px "Hanken"'), document.fonts.load('420 80px "Newsreader"'), $("#logo").decode()]); await document.fonts.ready; build(); window.seek(0); };
 </script>

@@ -93,6 +93,7 @@ em { font-style: normal; color: #b06c0a; }
   </div>
   <div id="hl"></div>
 </div>
+<script src="../cover.js"></script>
 <script>
 "use strict";
 const FPS = 60, DURATION = 24.0, W = 1080, H = 1920;
@@ -266,6 +267,7 @@ window.seek = function (t, track = "full") {
   $("#hl").style.display = track === "A" || track === "B" ? "none" : "block";
   headline(t);
 };
+window.installCover({ start: 1.5, end: 2.8, hl: 3.05, hook: ["7 reviews.", "0 replies."], shot: [0.8, 378], fit: 0.9 });
 window.FILM = { FPS, DURATION, CUTS, W, H };
 window.init = async function () { await Promise.all([document.fonts.load('600 40px "Hanken"'), document.fonts.load('420 80px "Newsreader"'), ...[...document.images].map((i) => i.decode())]); await document.fonts.ready; build(); window.seek(0); };
 </script>
