@@ -8,9 +8,10 @@ Vertical films (1080 × 1920, 60 fps, 20 to 30 seconds) for local small business
 | 02 `ep02-every-review` | Answer every review | Made |
 | 03 `ep03-never-paste` | What never to paste into AI | Made |
 | 04 `ep04-missed-call` | The call after closing (missed-call text-back) | Made |
-| 05 | Ask your spreadsheet a question | Planned |
-| 06 | Your website can answer at midnight | Planned |
-| 07 | Always check before you send | Planned |
+| 05 `ep05-fix-the-leak` | Fix the leak first: systems before marketing | Made |
+| 06 | Ask your spreadsheet a question | Planned |
+| 07 | Your website can answer at midnight | Planned |
+| 08 | Always check before you send | Planned |
 
 ## Rebuild an episode
 
@@ -28,6 +29,7 @@ ffmpeg -i work/picture.mp4 -i work/audio/mix.wav -c:v copy -af volume=-0.9dB -c:
 Episode 02 uses `--seconds 24 --cut 3.0:0.3:coarse:540:700 --cut 18.5:0.4:split:x:0.5 --cut 21.0:0.3:coarse:540:800`.
 Episode 03 uses `--seconds 24 --cut 10:0.4:bands:x:8:-1 --cut 16.666667:0.4:split:y:0.756 --cut 20.666667:0.3:coarse:540:780`.
 Episode 04 uses `--seconds 24 --cut 5.333333:0.4:split:x:0.5 --cut 9.066667:0.4:bands:y:7:1 --cut 17.066667:0.4:split:y:0.5 --cut 20.266667:0.3:coarse:540:800` and `volume=-0.5dB`.
+Episode 05 uses `--seconds 24.733333 --cut 21.466667:0.4:bands:x:8:1` and `volume=-1.1dB`.
 
 Each episode folder holds `film.html` (scenes, words and timing) and `score.py` (its soundtrack).
 `render.js` and `compose.py` are shared. `work/` and `out/` are not committed.
@@ -35,11 +37,11 @@ Each episode folder holds `film.html` (scenes, words and timing) and `score.py` 
 ## Notes
 
 - The SMB Sentinel shield, colours and the line "Plain help with AI for small business." in episodes 01 to 03 are
-  provisional designs. Episode 04 uses the real logo, colours and fonts from smbsentinel.co, kept in `assets/brand/`.
+  provisional designs. Episodes 04 and 05 use the real logo, colours and fonts from smbsentinel.co, kept in `assets/brand/`.
 - Episode 04's shop, businesses, text messages and call record are illustrations, not real customers.
 - The reviews, reviewers, replies and the café owner "Rosa" in episodes 01 and 02 are invented examples.
 - The customer names, order number, login and payment details in episode 03 are invented; phone numbers use the 555 range kept for fiction.
   Its settings screen is an illustration, not any particular AI tool's.
-- Music and sound effects are original and synthesised in code. Typefaces: Public Sans, and in episode 04
+- Music and sound effects are original and synthesised in code. Typefaces: Public Sans, and in episodes 04 and 05
   Newsreader and Hanken Grotesk (all SIL Open Font License 1.1).
 - Compositing functions: Cinetic Studio by Leonxlnx (MIT).

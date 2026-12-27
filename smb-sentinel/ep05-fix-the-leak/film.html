@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SMB Sentinel: Fix the leak first</title>
+<style>
+@font-face { font-family: "Hanken"; src: url("../assets/brand/HankenGrotesk.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Newsreader"; src: url("../assets/brand/Newsreader.woff2") format("woff2"); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+body { font-family: "Hanken", sans-serif; -webkit-font-smoothing: antialiased; }
+#stage, .scene, .fill { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+.abs { position: absolute; }
+.day { background: #f6f3ea; } .night { background: #0d1b31; color: #f4f0e5; }
+#mask { position: absolute; left: 0; top: 0; width: 1080px; height: 420px; background: linear-gradient(180deg, #f6f3ea 0, #f6f3ea 372px, rgba(246,243,234,0) 420px); }
+#hl { position: absolute; left: 0; right: 0; top: 250px; height: 110px; }
+#hl .h { position: absolute; left: 0; right: 0; text-align: center; font-family: "Newsreader"; font-weight: 420; font-size: 88px; line-height: 110px; letter-spacing: -0.022em; white-space: nowrap; }
+.row { position: absolute; left: 90px; width: 900px; height: 260px; border-radius: 30px; background: #162a4a; border: 3px solid #2a3d5e; }
+.row b { position: absolute; left: 54px; top: 0; line-height: 250px; font-family: "Newsreader"; font-weight: 420; font-size: 150px; color: #f2a541; }
+.row p { position: absolute; left: 212px; top: 0; height: 254px; display: flex; align-items: center; font-size: 56px; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
+#logo { left: 115px; top: 620px; width: 850px; }
+#line { left: 0; right: 0; top: 990px; text-align: center; font-family: "Newsreader"; font-weight: 420; font-size: 66px; letter-spacing: -.02em; line-height: 1.18; }
+#url { left: 290px; top: 1218px; width: 500px; height: 116px; border-radius: 58px; background: #f2a541; color: #0d1b31; font-size: 46px; font-weight: 600; line-height: 112px; padding-left: 50px; }
+#url::after { content: ""; position: absolute; right: 48px; top: 49px; width: 18px; height: 18px; border-radius: 50%; background: #0d1b31; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="scene day" id="s1"><svg class="fill" id="world" viewBox="0 0 1080 1920"></svg><div id="mask"></div></div>
+  <div class="scene night" id="s2">
+    <div class="row" id="o1" style="top:560px"><b>1</b><p>Fix how the work<br>gets done</p></div>
+    <svg class="fill" viewBox="0 0 1080 1920"><path id="link" d="M540 846 V972" stroke="#f2a541" stroke-width="12" stroke-linecap="round" stroke-dasharray="0.01 25" fill="none"/></svg>
+    <div class="row" id="o2" style="top:1000px"><b>2</b><p>Bring in more<br>customers</p></div>
+  </div>
+  <div class="scene night" id="s3">
+    <img class="abs" id="logo" src="../assets/brand/logo-horizontal.png">
+    <div class="abs" id="line">Fix the leak first.<br>Then turn it up.</div>
+    <div class="abs" id="url">smbsentinel.co</div>
+  </div>
+  <div id="hl"></div>
+</div>
+<script>
+"use strict";
+const FPS = 60, W = 1080, H = 1920, B = 28 / 60;    // 128.6 beats per minute
+const DURATION = 53 * B;
+const CUTS = [
+  { t: 40 * B, dur: 0, fx: "match" },                // the camera is already inside the navy
+  { t: 46 * B, dur: 0.4, fx: "bands" },
+];
+const HEADLINES = [
+  [-1, 4 * B, "Want more customers?"],
+  [4 * B + .06, 9 * B, "So you turn it up."],
+  [9 * B + .06, 14 * B, "It just leaks faster."],
+  [14 * B + .06, 18 * B, "Fix the leaks first."],
+  [18 * B + .06, 22 * B, "Text back missed calls."],
+  [22 * B + .06, 26 * B, "Speed up slow replies."],
+  [26 * B + .06, 30 * B, "Automate the follow-up."],
+  [30 * B + .06, 34 * B, "<em>Now</em> turn it up."],
+  [34 * B + .06, 38.4 * B, "And it stays in."],
+  [40 * B + .1, 46 * B, "The order matters.", 1],
+];
+const $ = (q) => document.querySelector(q);
+const cl = (x) => Math.max(0, Math.min(1, x));
+const p = (t, a, b) => cl((t - a) / (b - a));
+const lerp = (a, b, m) => a + (b - a) * m;
+const eo3 = (x) => 1 - Math.pow(1 - x, 3), ei3 = (x) => x * x * x;
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const css = (el, o) => { for (const k in o) el.style[k] = o[k]; };
+const f1 = (x) => x.toFixed(1);
+const rnd = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+
+const G = 1500, GROUND = 1484, SPOUT = 640;
+const half = (y) => 300 - 75 * (y - 900) / 580;      // the bucket's half width at a height
+const HOLES = [
+  { y: 1230, side: -1, P: 18 * B, name: "Missed calls" },
+  { y: 1300, side: 1, P: 22 * B, name: "Slow replies" },
+  { y: 1400, side: -1, P: 26 * B, name: "No follow-up" },
+].map((h) => ({ ...h, P: h.P + .5, x: 540 + h.side * half(h.y) }));
+const R = {};
+
+// how far the tap is open, 0 to 1
+const open = (t) => t < 14 * B ? lerp(.22, 1, eio(p(t, 4 * B, 5.2 * B))) : t < 30 * B ? lerp(1, .22, eio(p(t, 14 * B, 15 * B))) : lerp(.22, 1, eio(p(t, 30 * B, 31.2 * B)));
+function level(t) {
+  let y = 1196 - 16 * eio(p(t, 5 * B, 8 * B)) + 12 * eio(p(t, 14 * B, 17 * B));
+  HOLES.forEach((h) => { y -= 24 * eio(p(t, h.P, h.P + 1.5)); });
+  return lerp(y, 992, Math.sin(p(t, 31 * B, 38 * B) * Math.PI / 2));
+}
+
+function build() {
+  // Emission times follow the tap, so every frame can be drawn from its time alone.
+  R.fall = []; for (let t = -1.2, i = 0; t < 41 * B; i++) { R.fall.push({ t, i }); t += 1 / lerp(9, 46, (open(t) - .22) / .78); }
+  R.leak = HOLES.map((h, k) => { const a = []; for (let t = -1.4 + k * .05, i = 0; t < h.P; i++) { a.push({ t, i: i + k * 1000 }); t += 1 / lerp(6, 22, (open(t) - .22) / .78); } return a; });
+  R.float = Array.from({ length: 130 }, (_, i) => { const y = 1000 + 465 * rnd(i, 1); return { x: 540 + (half(y) - 26) * (rnd(i, 2) * 2 - 1), y, a: rnd(i, 3) * 6.28, s: .6 + rnd(i, 4) }; })
+    .filter((d) => !HOLES.some((h) => { const c = h.x - h.side * 171; return Math.abs(d.x - c) < 170 && Math.abs(d.y - h.y) < 56; }));   // clear of the labels
+  R.hl = HEADLINES.map(([a, b, html, dark]) => { const d = document.createElement("div"); d.className = "h"; d.innerHTML = html.replace("<em>", '<em style="font-style:normal;color:#b06c0a">'); d.style.color = dark ? "#f4f0e5" : "#14181f"; $("#hl").appendChild(d); return { el: d, a, b }; });
+  R.scenes = ["#s1", "#s2", "#s3"].map($);
+}
+
+function camera(t) {                                 // [scale, focus x, focus y]
+  const wide = [1, 540, 960], at = (h) => [1.62, h.x - h.side * 170, h.side > 0 ? h.y + 45 : h.y];
+  const keys = [[17.95 * B, wide], [18.7 * B, at(HOLES[0])], [21.8 * B, at(HOLES[0])], [22.6 * B, at(HOLES[1])], [25.8 * B, at(HOLES[1])], [26.6 * B, at(HOLES[2])], [29.6 * B, at(HOLES[2])], [30.6 * B, wide], [38.2 * B, wide], [40 * B, [7, 540, 1215]]];
+  if (t <= keys[0][0]) return wide;
+  for (let i = 1; i < keys.length; i++) if (t < keys[i][0]) { const [a, A] = keys[i - 1], [b, Z] = keys[i], m = i === keys.length - 1 ? ei3(p(t, a, b)) : eio(p(t, a, b)); return A.map((v, k) => k ? lerp(v, Z[k], m) : v * Math.pow(Z[k] / v, m)); }
+  return keys[keys.length - 1][1];
+}
+
+function scene1(t) {
+  const lv = level(t), op = open(t), full = p(t, 38.2 * B, 39.6 * B);
+  let s = "", dots = "";
+  s += `<path d="M-900 ${GROUND + 6} H1980" stroke="#a8a497" stroke-width="4"/>`;
+  // what escapes
+  HOLES.forEach((h, k) => {
+    for (const q of R.leak[k]) {
+      const u = t - q.t; if (u < 0 || u > 1.7) continue;
+      const vx = lerp(170, 330, rnd(q.i, 5)) * (.75 + .45 * open(q.t)), v0 = -60 + 90 * rnd(q.i, 6), drop = GROUND - 12 - h.y;
+      const ug = (-v0 + Math.sqrt(v0 * v0 + 2 * G * drop)) / G, y = u < ug ? h.y + v0 * u + G * u * u / 2 : GROUND - 12 - 34 * Math.abs(Math.sin(p(u, ug, ug + .34) * Math.PI));
+      dots += `<circle cx="${f1(h.x + h.side * (6 + vx * u))}" cy="${f1(y)}" r="11" fill="#f2a541" opacity="${(1 - p(u, 1.2, 1.7)).toFixed(2)}"/>`;
+    }
+  });
+  // what pours in
+  for (const q of R.fall) {
+    const u = t - q.t; if (u < 0) continue; const y = SPOUT + 260 * u + G * u * u / 2; if (y > lv + 6) continue;
+    dots += `<circle cx="${f1(540 + (rnd(q.i, 7) * 2 - 1) * lerp(6, 40, op) * (.6 + u))}" cy="${f1(y)}" r="12" fill="#f2a541"/>`;
+  }
+  s += dots;
+  // the bucket
+  const w = half(lv), wob = 5 * op + 2, surf = `M${f1(540 - w)} ${f1(lv)} Q${f1(540 - w / 2)} ${f1(lv + wob * Math.sin(t * 9))} 540 ${f1(lv)} T${f1(540 + w)} ${f1(lv)}`;
+  s += `<path d="${surf} L765 1480 H315 Z" fill="#0d1b31"/>`;
+  for (const f of R.float) { const y = f.y + 7 * Math.sin(t * f.s * 2 + f.a), o = p(y, lv + 16, lv + 34) * (1 - full); if (o > 0) s += `<circle cx="${f1(f.x + 6 * Math.cos(t * f.s * 1.7 + f.a))}" cy="${f1(y)}" r="10" fill="#f2a541" opacity="${o.toFixed(2)}"/>`; }
+  s += `<path d="M240 900 L315 1480 H765 L840 900" fill="none" stroke="#14181f" stroke-width="10" stroke-linejoin="round"/>`;
+  s += `<rect x="222" y="884" width="636" height="86" rx="16" fill="#14181f"/><text x="540" y="943" text-anchor="middle" font-family="Hanken" font-weight="600" font-size="46" fill="#f4f0e5">Your business</text>`;
+  // the tap
+  const turn = (op - .22) / .78 * 200;
+  s += `<path d="M-900 474 H520 Q600 474 600 554 V600 H480 V594 H-900 Z" fill="#62769a"/><rect x="466" y="596" width="148" height="38" rx="10" fill="#43567a"/><rect x="392" y="430" width="24" height="50" fill="#43567a"/>`;
+  s += `<g transform="translate(404 424) scale(${(Math.cos(turn * Math.PI / 180 * 2) * .22 + .78).toFixed(3)} 1)"><rect x="-84" y="-20" width="168" height="34" rx="17" fill="#f2a541"/></g>`;
+  s += `<text x="60" y="550" font-family="Hanken" font-weight="600" font-size="42" fill="#fff">New inquiries</text>`;
+  // holes, names, patches
+  HOLES.forEach((h, k) => {
+    s += `<circle cx="${f1(h.x)}" cy="${h.y}" r="17" fill="#f6f3ea" stroke="#14181f" stroke-width="8"/>`;
+    const a = p(t, 9 * B + k * .18, 9 * B + .28 + k * .18), done = p(t, h.P, h.P + .28), wd = 274, x = h.side < 0 ? h.x + 34 : h.x - 34 - wd;
+    if (a > 0) s += `<g opacity="${(cl(a * 4) * (1 - full)).toFixed(2)}" transform="translate(${f1(x + wd / 2)} ${h.y}) scale(${(lerp(.6, 1, back(a)) * (1 + .1 * Math.sin(done * Math.PI))).toFixed(3)})"><rect x="${-wd / 2}" y="-33" width="${wd}" height="66" rx="33" fill="${done > 0 ? "#f2a541" : "#f4f0e5"}"/><text y="13" text-anchor="middle" font-family="Hanken" font-weight="650" font-size="36" fill="#0d1b31">${done > 0 ? "✓ " : ""}${h.name}</text></g>`;
+    if (done > 0) s += `<g transform="translate(${f1(h.x)} ${h.y}) rotate(${h.side * 7.4 + 90}) scale(${lerp(2.4, 1, eo3(done)).toFixed(3)})" opacity="${cl(done * 5).toFixed(2)}"><rect x="-46" y="-24" width="92" height="48" rx="14" fill="#f2a541" stroke="#14181f" stroke-width="6"/><path d="M-26 0 H27" stroke="#14181f" stroke-width="8" stroke-linecap="round" stroke-dasharray="0.01 17.500"/></g>`;
+  });
+  const [z, fx, fy] = camera(t);
+  $("#world").innerHTML = `<g transform="translate(540 960) scale(${z.toFixed(4)}) translate(${(-fx).toFixed(2)} ${(-fy).toFixed(2)})">${s}</g>`;
+  $("#mask").style.opacity = t < 34 * B ? p(z, 1.01, 1.09) : 0;
+}
+
+function scene2(t) {
+  [["#o1", 40.5], ["#o2", 42.5]].forEach(([q, b]) => { const a = eo3(p(t, b * B, b * B + .35)); css($(q), { opacity: a, transform: `translateY(${(1 - a) * 44}px)` }); });
+  const l = p(t, 41.6 * B, 42.6 * B); css($("#link"), { clipPath: `inset(-20px -20px ${((1 - l) * 100).toFixed(1)}% -20px)`, opacity: l > 0 ? 1 : 0 });
+}
+
+function scene3(t) {
+  const z = 46 * B, l = eo3(p(t, z + .5, z + .85)), u = p(t, z + .85, z + 1.15), m = eo3(p(t, z + .05, z + .5));
+  css($("#logo"), { opacity: m, transform: `scale(${lerp(.92, 1, m)})` });
+  css($("#line"), { opacity: l, transform: `translateY(${(1 - l) * 20}px)` });
+  css($("#url"), { opacity: cl(u * 4), transform: `scale(${lerp(.8, 1, back(u))})` });
+}
+
+function headline(t) {
+  for (const h of R.hl) {
+    if (!(t >= h.a && t < h.b)) { h.el.style.display = "none"; continue; }
+    const i = eo3(p(t, h.a, h.a + .2)), o = ei3(p(t, h.b - .13, h.b));
+    css(h.el, { display: "block", opacity: (i * (1 - o)).toFixed(3), transform: `translate(${((1 - i) * 18).toFixed(2)}px, ${(-o * 12).toFixed(2)}px)`, filter: i < 1 ? `blur(${((1 - i) * 5).toFixed(2)}px)` : "none" });
+  }
+}
+
+const FN = [scene1, scene2, scene3];
+window.seek = function (t, track = "full") {
+  t += 1e-7;
+  let idx = 0;
+  for (const c of CUTS) if (t >= (track === "B" ? c.t : c.t + c.dur)) idx++;
+  const onlyH = track === "H";
+  R.scenes.forEach((s, k) => { s.style.display = !onlyH && k === idx ? "block" : "none"; });
+  if (!onlyH) FN[idx](t);
+  $("#hl").style.display = track === "A" || track === "B" ? "none" : "block";
+  headline(t);
+};
+window.FILM = { FPS, DURATION, CUTS, W, H };
+window.init = async function () { await Promise.all([document.fonts.load('600 40px "Hanken"'), document.fonts.load('420 80px "Newsreader"'), $("#logo").decode()]); await document.fonts.ready; build(); window.seek(0); };
+</script>
+</body>
+</html>
