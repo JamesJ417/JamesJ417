@@ -6,7 +6,7 @@ Vertical films (1080 × 1920, 60 fps, 20 to 30 seconds) for local small business
 | --- | --- | --- |
 | 01 `ep01-one-job` | Start with one job | Made |
 | 02 `ep02-every-review` | Answer every review | Made |
-| 03 | What never to paste into AI | Planned |
+| 03 `ep03-never-paste` | What never to paste into AI | Made |
 | 04 | Ask your spreadsheet a question | Planned |
 | 05 | Your website can answer at midnight | Planned |
 | 06 | Always check before you send | Planned |
@@ -25,6 +25,7 @@ ffmpeg -i work/picture.mp4 -i work/audio/mix.wav -c:v copy -af volume=-0.9dB -c:
 ```
 
 Episode 02 uses `--seconds 24 --cut 3.0:0.3:coarse:540:700 --cut 18.5:0.4:split:x:0.5 --cut 21.0:0.3:coarse:540:800`.
+Episode 03 uses `--seconds 24 --cut 10:0.4:bands:x:8:-1 --cut 16.666667:0.4:split:y:0.756 --cut 20.666667:0.3:coarse:540:780`.
 
 Each episode folder holds `film.html` (scenes, words and timing) and `score.py` (its soundtrack).
 `render.js` and `compose.py` are shared. `work/` and `out/` are not committed.
@@ -34,5 +35,7 @@ Each episode folder holds `film.html` (scenes, words and timing) and `score.py` 
 - The SMB Sentinel shield, colours and the line "Plain help with AI for small business." are provisional designs made for
   these films, not an existing brand kit. Swap them in `film.html`.
 - The reviews, reviewers, replies and the café owner "Rosa" in episodes 01 and 02 are invented examples.
+- The customer names, order number, login and payment details in episode 03 are invented; phone numbers use the 555 range kept for fiction.
+  Its settings screen is an illustration, not any particular AI tool's.
 - Music and sound effects are original and synthesised in code. Typeface: Public Sans (SIL Open Font License 1.1).
 - Compositing functions: Cinetic Studio by Leonxlnx (MIT).

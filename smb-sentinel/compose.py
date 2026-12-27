@@ -28,6 +28,10 @@ def join(cut, a, b, u):
     kind, args = cut[2], cut[3:]
     if kind == "split":                    # axis, pivot
         return fx.split(a, b, u, axis=args[0], pivot=float(args[1]), bend=.3, roll=.4)
+    if kind == "bands":                    # axis, strips, direction
+        n, size = int(args[1]), a.shape[0] if args[0] == "x" else a.shape[1]
+        order = [(k * 0.37) % 1 for k in range(n)]
+        return fx.bands(a, b, u, cuts=[size * k // n for k in range(1, n)], order=order, lag=.45, direction=int(args[2]), axis=args[0], blur=30)
     if kind == "coarse":                   # origin x, origin y
         return fx.coarse_cut(a, b, u, cell=54, origin=(int(args[0]), int(args[1])), peak=.45)
     raise ValueError(kind)

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SMB Sentinel: What never to paste into AI</title>
+<style>
+@font-face { font-family: "Public Sans"; src: url("../assets/PublicSans.woff2") format("woff2"); font-weight: 100 900; }
+:root { --ink:#0f1b2d; --ink2:#44536a; --ink3:#6b7890; --line:#d9d5cb; --teal:#0e9f6e; --tealdark:#0a6b4b; --tealsoft:#dff3ea; --amber:#f2a93b; --red:#c8452c; --redsoft:#fbe4de; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+body { font-family: "Public Sans", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; }
+#bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f7f5f0 0%, #f5f3ee 55%, #ebe6db 100%); }
+.scene { position: absolute; inset: 0; }
+.abs { position: absolute; }
+em { font-style: normal; color: var(--teal); }
+#hl { position: absolute; left: 0; right: 0; top: 262px; height: 100px; }
+#hl .h { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 72px; line-height: 100px; letter-spacing: -0.022em; white-space: nowrap; }
+.shadow { box-shadow: 0 2px 3px rgba(15,27,45,.06), 0 26px 44px -26px rgba(15,27,45,.35); }
+.eyebrow { font-size: 28px; font-weight: 800; letter-spacing: .1em; color: var(--ink3); }
+
+/* the gate and the chat box, shared by scenes 1 and 2 */
+.gate { position: absolute; left: 80px; top: 1290px; width: 920px; height: 0; border-top: 5px dashed var(--line); }
+.shield { position: absolute; left: 490px; top: 1238px; width: 100px; height: 104px; }
+.shield svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.chat { position: absolute; left: 80px; top: 1384px; width: 920px; height: 136px; border-radius: 68px; border: 3px solid var(--ink); background: #fff; }
+.chat .ph { position: absolute; left: 54px; right: 150px; top: 0; line-height: 130px; font-size: 40px; color: var(--ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat .go { position: absolute; right: 18px; top: 17px; width: 96px; height: 96px; border-radius: 50%; background: var(--line); display: grid; place-items: center; }
+.chat .go svg { width: 46px; height: 46px; }
+
+/* things being pasted */
+.item { position: absolute; left: 160px; top: 0; width: 760px; height: 300px; background: #fff; border-radius: 30px; border: 4px solid var(--line); transform-origin: center center; }
+.item .eyebrow { position: absolute; left: 44px; top: 34px; }
+.item .r { position: absolute; left: 44px; right: 40px; font-size: 40px; font-weight: 600; white-space: nowrap; }
+.item .r span { color: var(--ink3); font-weight: 500; }
+.item .no { position: absolute; right: 28px; top: 22px; font-size: 28px; font-weight: 800; color: #fff; background: var(--red); border-radius: 24px; padding: 8px 22px; }
+.kept { position: absolute; top: 418px; width: 316px; text-align: center; }
+.kept span { display: inline-block; font-size: 29px; font-weight: 800; color: #a13320; background: var(--redsoft); border: 2px solid #efb9ad; border-radius: 28px; padding: 10px 20px; white-space: nowrap; }
+
+/* swap the details (scene 2) */
+#msg { left: 80px; top: 540px; width: 920px; height: 390px; background: #fff; border-radius: 30px; border: 4px solid var(--line); transform-origin: center bottom; }
+#msgtx { left: 50px; right: 44px; top: 96px; font-size: 48px; font-weight: 600; line-height: 1.42; letter-spacing: -0.012em; }
+.sw { border-radius: 12px; padding: 2px 10px; margin: 0 -4px; white-space: nowrap; }
+
+/* settings (scene 3) */
+#set { left: 80px; top: 560px; width: 920px; height: 430px; background: #fff; border-radius: 30px; border: 2px solid var(--line); }
+.srow { position: absolute; left: 50px; right: 50px; height: 150px; display: flex; align-items: center; justify-content: space-between; font-size: 44px; font-weight: 600; }
+.tog { width: 148px; height: 84px; border-radius: 42px; position: relative; flex: none; }
+.tog i { position: absolute; top: 9px; left: 9px; width: 66px; height: 66px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(15,27,45,.3); }
+#state { font-size: 34px; font-weight: 800; }
+#note { left: 0; right: 0; top: 1056px; text-align: center; font-size: 40px; font-weight: 500; color: var(--ink2); line-height: 1.35; }
+
+#end { position: absolute; inset: 0; background: var(--ink); }
+#mark { left: 440px; top: 620px; width: 200px; height: 200px; }
+#word { left: 0; right: 0; top: 862px; text-align: center; font-weight: 800; font-size: 124px; letter-spacing: -0.03em; color: #fff; white-space: nowrap; }
+#line { left: 0; right: 0; top: 1040px; text-align: center; font-size: 44px; font-weight: 500; color: #b9c6d8; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div class="scene" id="s1">
+    <div id="kept"></div>
+    <div class="gate"></div><div class="shield"></div>
+    <div class="chat"><div class="ph">Message AI…</div><div class="go"></div></div>
+    <div id="items"></div>
+  </div>
+  <div class="scene" id="s2">
+    <div id="kept2"></div>
+    <div class="gate"></div><div class="shield"></div>
+    <div class="chat"><div class="ph">Message AI…</div><div class="go"></div></div>
+    <div class="abs shadow" id="msg"><div class="abs eyebrow" style="left:50px;top:40px">A CUSTOMER PROBLEM</div>
+      <div class="abs" id="msgtx"><span class="sw" data-to="[customer]">Maria Lopez</span> says order <span class="sw" data-to="[order]">#4471</span> arrived broken. Call her on <span class="sw" data-to="[phone]">555-0142</span>.</div></div>
+  </div>
+  <div class="scene" id="s3">
+    <div class="abs eyebrow" style="left:84px;top:504px">YOUR AI TOOL · PRIVACY</div>
+    <div class="abs shadow" id="set">
+      <div class="srow" style="top:40px"><span>Use my chats to train AI</span><span class="tog" id="tog"><i></i></span></div>
+      <div class="abs" style="left:50px;right:50px;top:206px;border-top:2px solid var(--line)"></div>
+      <div class="srow" style="top:232px"><span style="color:var(--ink2);font-weight:500">Training on your chats</span><span id="state"></span></div>
+    </div>
+    <div class="abs" id="note">Look for it in your AI tool's<br>privacy settings.</div>
+  </div>
+  <div class="scene" id="s4">
+    <div id="end"></div>
+    <div class="abs" id="mark"><svg viewBox="0 0 100 100"><path d="M50 5 L89 19 V51 C89 76 71 92 50 98 C29 92 11 76 11 51 V19 Z" fill="#0e9f6e"/><circle cx="50" cy="49" r="19" fill="none" stroke="#fff" stroke-width="7"/><circle cx="50" cy="49" r="6.5" fill="#fff"/></svg></div>
+    <div class="abs" id="word">SMB Sentinel</div>
+    <div class="abs" id="line">Plain help with AI for small business.</div>
+  </div>
+  <div id="hl"></div>
+</div>
+<script>
+"use strict";
+const FPS = 60, DURATION = 24.0, W = 1080, H = 1920;
+const B = 2 / 3;                                   // one beat at 90 per minute = 40 frames
+// A cut with a duration is finished in compose.py (tracks A, B and H).
+const CUTS = [
+  { t: 15 * B, dur: 0.4, fx: "bands"  },   // what stays out -> how to make it safe
+  { t: 25 * B, dur: 0.4, fx: "split"  },   // pasted -> settings
+  { t: 31 * B, dur: 0.3, fx: "coarse" },   // settings -> the signature
+];
+const HEADLINES = [
+  [0.2, 3.26, "Before you paste, stop."],
+  [3.4, 6.6, "Passwords stay out."],
+  [6.74, 10.02, "Card numbers stay out."],
+  [10.3, 14.2, "Swap the details first."],
+  [14.33, 16.7, "<em>Then</em> paste."],
+  [17.06, 20.68, "Check your settings too."],
+];
+const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)];
+const cl = (x) => Math.max(0, Math.min(1, x));
+const p = (t, a, b) => cl((t - a) / (b - a));
+const lerp = (a, b, m) => a + (b - a) * m;
+const eo3 = (x) => 1 - Math.pow(1 - x, 3);
+const ei3 = (x) => x * x * x;
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const css = (el, o) => { for (const k in o) el.style[k] = o[k]; };
+const mix = (a, b, m) => `color-mix(in srgb, ${b} ${(cl(m) * 100).toFixed(1)}%, ${a})`;
+const SHIELD = '<svg viewBox="0 0 100 104"><path class="sh" d="M50 4 L90 18 V52 C90 78 72 94 50 100 C28 94 10 78 10 52 V18 Z" fill="#0e9f6e" stroke="#f5f3ee" stroke-width="8"/><circle cx="50" cy="50" r="17" fill="none" stroke="#fff" stroke-width="7"/><circle cx="50" cy="50" r="6" fill="#fff"/></svg>';
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>';
+
+// Invented details. The phone numbers use the 555 range kept for fiction.
+const ITEMS = [
+  { T: -0.25, y0: 520, label: "Customer details", title: "CUSTOMER LIST", rows: ["Maria Lopez <span>· 555-0142</span>", "Ken Ito <span>· 555-0178</span>", "Bea Novak <span>· 555-0111</span>"] },
+  { T: 5 * B, y0: 360, label: "Passwords", title: "BOOKING SYSTEM LOGIN", rows: ["<span>User</span> &nbsp;owner", "<span>Password</span> &nbsp;••••••••••"] },
+  { T: 10 * B, y0: 360, label: "Card numbers", title: "PAYMENT DETAILS", rows: ["<span>Card</span> &nbsp;•••• •••• •••• 1234", "<span>Bank account</span> &nbsp;•••• 5678"] },
+];
+const R = {};
+
+function build() {
+  $$(".shield").forEach((s) => { s.innerHTML = SHIELD; }); $$(".chat .go").forEach((g) => { g.innerHTML = ARROW; });
+  R.items = ITEMS.map((it, k) => {
+    const d = document.createElement("div"); d.className = "item shadow";
+    d.innerHTML = `<span class="eyebrow">${it.title}</span>` + it.rows.map((r, i) => `<div class="r" style="top:${92 + i * (it.rows.length === 3 ? 62 : 82)}px">${r}</div>`).join("") + '<span class="no">✕ Stays out</span>';
+    $("#items").appendChild(d);
+    const mk = (root) => { const c = document.createElement("div"); c.className = "kept"; c.style.left = 66 + k * 316 + "px"; c.innerHTML = `<span>✕ ${it.label}</span>`; root.appendChild(c); return c; };
+    return { ...it, el: d, no: d.querySelector(".no"), chip: mk($("#kept")), chip2: mk($("#kept2")), k };
+  });
+  R.sw = $$(".sw").map((el) => ({ el, from: el.textContent, to: el.dataset.to }));
+  R.hl = HEADLINES.map(([a, b, html]) => { const d = document.createElement("div"); d.className = "h"; d.innerHTML = html; $("#hl").appendChild(d); return { el: d, a, b }; });
+  R.scenes = ["#s1", "#s2", "#s3", "#s4"].map($);
+}
+
+function gate(scene, show, redFlash, tealFlash) {
+  const sh = $(scene + " .shield"), g = $(scene + " .gate");
+  css(sh, { opacity: cl(show * 4), transform: `scale(${lerp(0.5, 1, back(cl(show))) * (1 + 0.28 * Math.max(redFlash, tealFlash))})` });
+  sh.querySelector(".sh").setAttribute("fill", redFlash > 0.02 ? `color-mix(in srgb, #c8452c ${(cl(redFlash * 1.6) * 100).toFixed(0)}%, #0e9f6e)` : "#0e9f6e");
+  css(g, { opacity: cl(show * 2), borderColor: mix(mix("#d9d5cb", "#c8452c", redFlash * 1.5), "#0e9f6e", tealFlash * 1.5) });
+}
+
+function scene1(t) {
+  let flash = 0;
+  for (const it of R.items) {
+    const T = it.T, tc = T + 0.8, a = p(t, T, tc);
+    let y = lerp(it.y0, 950, a * a), x = 0, sc = 1, op = it.k ? cl((t - T) / 0.16) : 1;
+    const hit = t >= tc ? t - tc : -1;
+    if (hit >= 0) {                                   // stopped at the gate, sent back up
+      y = lerp(950, 600, eo3(p(t, tc, tc + 0.55)));
+      x = 16 * Math.sin(hit * 72) * Math.exp(-hit * 9);
+      flash = Math.max(flash, Math.exp(-hit * 4.5));
+    }
+    const red = hit >= 0 ? eo3(p(t, tc, tc + 0.1)) : 0;
+    const c = eio(p(t, T + 2.45, T + 2.88));          // filed under "stays out"
+    const cx = 66 + it.k * 316 + 158, cy = 446;
+    x = lerp(x, cx - 540, c); y = lerp(y, cy - 150, c); sc = lerp(1, 0.2, c); op *= 1 - ei3(c);
+    css(it.el, { opacity: op, borderColor: mix("#d9d5cb", "#c8452c", red), background: mix("#fff", "#fbe4de", red * 0.6), transform: `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${sc.toFixed(4)})` });
+    const n = p(t, tc + 0.32, tc + 0.58); css(it.no, { opacity: cl(n * 4), transform: `scale(${lerp(0.5, 1, back(n))})` });
+    const ch = p(t, T + 2.74, T + 3.0); css(it.chip, { opacity: cl(ch * 4), transform: `scale(${lerp(0.5, 1, back(ch))})` });
+  }
+  gate("#s1", p(t, 0.42, 0.7), flash, 0);
+}
+
+function scene2(t) {
+  R.items.forEach((it) => css(it.chip2, { opacity: 1 }));
+  const inn = eo3(p(t, 10.0, 10.4));
+  // each private detail is marked, then replaced with a stand-in
+  [11.0, 11.8, 12.6].forEach((tm, k) => {
+    const s = R.sw[k], mark = eo3(p(t, tm - 0.3, tm - 0.1)), done = t >= tm, pop = p(t, tm, tm + 0.25);
+    s.el.textContent = done ? s.to : s.from;
+    css(s.el, { background: done ? "#dff3ea" : `rgba(242,169,59,${0.5 * mark})`, color: done ? "#0a6b4b" : "#0f1b2d", display: "inline-block", transform: `scale(${done ? lerp(0.8, 1, back(pop)) : 1})` });
+  });
+  // now it may pass
+  const d = p(t, 14.33, 14.9), e = eio(p(t, 14.9, 15.45));
+  const y = lerp(0, 320, d * d) + e * 470;
+  css($("#msg"), { opacity: inn * (1 - ei3(e)), borderColor: mix("#d9d5cb", "#0e9f6e", eo3(p(t, 13.0, 13.3))), transform: `translateY(${((1 - inn) * 50 + y).toFixed(2)}px) scale(${lerp(1, 0.3, e).toFixed(4)})` });
+  const pass = t >= 14.9 ? Math.exp(-(t - 14.9) * 3.5) : 0;
+  gate("#s2", 1, 0, pass);
+  const filled = eo3(p(t, 15.3, 15.55));
+  const ph = $("#s2 .ph"); ph.textContent = t >= 15.3 ? "[customer] says order [order] arrived broken…" : "Message AI…";
+  css(ph, { color: t >= 15.3 ? "#0f1b2d" : "#6b7890", opacity: t >= 15.3 ? filled : 1 });
+  css($("#s2 .go"), { background: mix("#d9d5cb", "#0e9f6e", filled), transform: `scale(${1 + 0.16 * Math.sin(p(t, 15.3, 15.75) * Math.PI)})` });
+  css($("#s2 .chat"), { borderColor: mix("#0f1b2d", "#0e9f6e", filled) });
+}
+
+function scene3(t) {
+  const a = eo3(p(t, 16.75, 17.2));
+  css($("#set"), { opacity: a, transform: `translateY(${(1 - a) * 50}px)` });
+  const off = eio(p(t, 18.3, 18.62));
+  css($("#tog"), { background: mix("#c8452c", "#b8bfca", off), transform: `scale(${1 - 0.06 * Math.sin(p(t, 18.2, 18.45) * Math.PI)})` });
+  $("#tog i").style.transform = `translateX(${lerp(64, 0, off)}px)`;
+  const st = $("#state"), done = t >= 18.5, pop = p(t, 18.5, 18.78);
+  st.textContent = done ? "✓ Off" : "On"; css(st, { color: done ? "#0a6b4b" : "#a13320", transform: `scale(${done ? lerp(0.7, 1, back(pop)) : 1})` });
+  const n = eo3(p(t, 19.0, 19.4)); css($("#note"), { opacity: n, transform: `translateY(${(1 - n) * 20}px)` });
+}
+
+function scene4(t) {
+  const z = 31 * B, m = p(t, z + 0.1, z + 0.6), w = eo3(p(t, z + 0.3, z + 0.7)), l = eo3(p(t, z + 0.65, z + 1.0));
+  css($("#mark"), { opacity: cl(m * 4), transform: `scale(${lerp(0.6, 1, back(eo3(m)))})` });
+  css($("#word"), { opacity: w, transform: `translateY(${(1 - w) * 26}px)`, filter: w < 1 ? `blur(${(1 - w) * 5}px)` : "none" });
+  css($("#line"), { opacity: l, transform: `translateY(${(1 - l) * 16}px)` });
+}
+
+function headline(t) {
+  for (const h of R.hl) {
+    if (!(t >= h.a && t < h.b)) { h.el.style.display = "none"; continue; }
+    const i = eo3(p(t, h.a, h.a + 0.2)), o = ei3(p(t, h.b - 0.13, h.b));
+    css(h.el, { display: "block", opacity: (i * (1 - o)).toFixed(3), transform: `translate(${((1 - i) * 18).toFixed(2)}px, ${(-o * 12).toFixed(2)}px)`, filter: i < 1 ? `blur(${((1 - i) * 5).toFixed(2)}px)` : "none" });
+  }
+}
+
+const FN = [scene1, scene2, scene3, scene4];
+window.seek = function (t, track = "full") {
+  t += 1e-7;                                         // cuts sit on thirds of a second
+  let idx = 0;
+  for (const c of CUTS) if (t >= (track === "B" ? c.t : c.t + c.dur)) idx++;
+  const onlyH = track === "H";
+  $("#bg").style.display = onlyH ? "none" : "block";
+  R.scenes.forEach((s, k) => { s.style.display = !onlyH && k === idx ? "block" : "none"; });
+  if (!onlyH) FN[idx](t);
+  $("#hl").style.display = track === "A" || track === "B" ? "none" : "block";
+  headline(t);
+};
+window.FILM = { FPS, DURATION, CUTS, W, H };
+window.init = async function () { await document.fonts.load('800 100px "Public Sans"'); await document.fonts.ready; build(); window.seek(0); };
+</script>
+</body>
+</html>
