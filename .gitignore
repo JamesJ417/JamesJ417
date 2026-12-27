@@ -1,4 +1,7 @@
 out/
+work/
 film/work/
 film/out/
+smb-sentinel/out/
+smb-sentinel/work/
 __pycache__/

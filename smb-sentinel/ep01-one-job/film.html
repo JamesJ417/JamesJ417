@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SMB Sentinel: Start with one job</title>
+<style>
+@font-face { font-family: "Public Sans"; src: url("../assets/PublicSans.woff2") format("woff2"); font-weight: 100 900; }
+:root { --paper:#f5f3ee; --ink:#0f1b2d; --ink2:#44536a; --ink3:#6b7890; --line:#d9d5cb; --teal:#0e9f6e; --tealdark:#0a6b4b; --tealsoft:#dff3ea; --amber:#f2a93b; --ambersoft:#fdeccb; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+body { font-family: "Public Sans", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; }
+#bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f7f5f0 0%, #f5f3ee 55%, #ebe6db 100%); }
+.scene { position: absolute; inset: 0; }
+.abs { position: absolute; }
+em { font-style: normal; color: var(--teal); }
+#hl { position: absolute; left: 0; right: 0; top: 262px; height: 100px; }
+#hl .h { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 72px; line-height: 100px; letter-spacing: -0.022em; white-space: nowrap; }
+
+.chip { position: absolute; left: 0; top: 0; height: 108px; padding: 0 50px 0 44px; border-radius: 54px; border: 2px solid var(--line); background: #fff; display: flex; align-items: center; gap: 22px; font-weight: 600; font-size: 46px; white-space: nowrap; box-shadow: 0 2px 3px rgba(15,27,45,.06), 0 18px 34px -18px rgba(15,27,45,.35); }
+.chip i { width: 22px; height: 22px; border-radius: 50%; background: var(--line); flex: none; }
+
+.card { position: absolute; left: 80px; width: 920px; background: #fff; border-radius: 30px; border: 2px solid var(--line); box-shadow: 0 2px 3px rgba(15,27,45,.06), 0 30px 50px -26px rgba(15,27,45,.35); overflow: hidden; }
+#tag { left: 0; right: 0; top: 452px; text-align: center; }
+#tag span { display: inline-flex; align-items: center; gap: 16px; background: var(--teal); color: #fff; font-weight: 700; font-size: 38px; border-radius: 44px; padding: 16px 38px; }
+#tag i { width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+#review { top: 590px; height: 336px; }
+#stars { left: 54px; top: 40px; font-size: 54px; letter-spacing: 6px; color: var(--amber); }
+#stars b { color: var(--line); font-weight: 400; }
+#rtext { left: 54px; right: 50px; top: 118px; font-size: 46px; font-weight: 600; line-height: 1.24; letter-spacing: -0.01em; }
+#rmeta { left: 54px; top: 252px; font-size: 30px; color: var(--ink3); }
+#reply { top: 972px; height: 548px; }
+#reply .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 16px; background: var(--teal); }
+#rlabel { left: 64px; top: 42px; font-size: 28px; font-weight: 800; letter-spacing: .1em; color: var(--tealdark); }
+#ai { right: 50px; top: 34px; font-size: 26px; font-weight: 800; color: var(--tealdark); background: var(--tealsoft); border-radius: 22px; padding: 8px 20px; }
+#draft { left: 64px; right: 54px; top: 100px; font-size: 43px; font-weight: 500; line-height: 1.36; }
+#draft span.w { opacity: 0; }
+#draft .old, #draft .new { border-radius: 10px; padding: 0 6px; margin: 0 -6px; }
+#send { right: 50px; top: 434px; height: 84px; border-radius: 42px; padding: 0 44px; font-size: 36px; font-weight: 700; line-height: 84px; white-space: nowrap; }
+
+.row { position: absolute; left: 80px; width: 920px; height: 150px; background: #fff; border-radius: 30px; border: 3px solid var(--line); display: flex; align-items: center; gap: 34px; padding: 0 44px; font-size: 48px; font-weight: 600; white-space: nowrap; box-shadow: 0 2px 3px rgba(15,27,45,.06), 0 24px 40px -24px rgba(15,27,45,.3); }
+.row .c { width: 68px; height: 68px; border-radius: 50%; border: 4px solid var(--line); flex: none; display: grid; place-items: center; }
+.row .c svg { width: 40px; height: 40px; }
+.row .nx { margin-left: auto; font-size: 30px; font-weight: 800; color: #5a3b00; background: var(--amber); border-radius: 26px; padding: 8px 24px; }
+
+#end { position: absolute; inset: 0; background: var(--ink); }
+#mark { left: 440px; top: 620px; width: 200px; height: 200px; }
+#word { left: 0; right: 0; top: 862px; text-align: center; font-weight: 800; font-size: 124px; letter-spacing: -0.03em; color: #fff; white-space: nowrap; }
+#line { left: 0; right: 0; top: 1040px; text-align: center; font-size: 44px; font-weight: 500; color: #b9c6d8; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div class="scene" id="s1"><div id="chips"></div></div>
+  <div class="scene" id="s2">
+    <div class="abs" id="tag"><span><i></i>Reply to reviews</span></div>
+    <div class="card" id="review">
+      <div class="abs" id="stars">★★★★<b>★</b></div>
+      <div class="abs" id="rtext">Great tacos.<br>Slow service on Friday night.</div>
+      <div class="abs" id="rmeta">Dana M. · 2 days ago</div>
+    </div>
+    <div class="card" id="reply">
+      <div class="edge"></div>
+      <div class="abs" id="rlabel">DRAFT REPLY</div>
+      <div class="abs" id="ai">AI</div>
+      <div class="abs" id="draft"></div>
+      <div class="abs" id="send">Send</div>
+    </div>
+  </div>
+  <div class="scene" id="s3"><div id="rows"></div></div>
+  <div class="scene" id="s4">
+    <div id="end"></div>
+    <div class="abs" id="mark"><svg viewBox="0 0 100 100"><path d="M50 5 L89 19 V51 C89 76 71 92 50 98 C29 92 11 76 11 51 V19 Z" fill="#0e9f6e"/><circle cx="50" cy="49" r="19" fill="none" stroke="#fff" stroke-width="7"/><circle cx="50" cy="49" r="6.5" fill="#fff"/></svg></div>
+    <div class="abs" id="word">SMB Sentinel</div>
+    <div class="abs" id="line">Plain help with AI for small business.</div>
+  </div>
+  <div id="hl"></div>
+</div>
+<script>
+"use strict";
+const FPS = 60, DURATION = 21.6, W = 1080, H = 1920;
+// A cut with a duration is finished in compose.py: track A is the outgoing
+// scene, track B the incoming one, track H the headline on a clear ground.
+const CUTS = [
+  { t: 9.6,  dur: 0.4, fx: "split"  },   // the one job opens into the work itself
+  { t: 15.6, dur: 0,   fx: "cut"    },   // sent -> the list
+  { t: 19.2, dur: 0.3, fx: "coarse" },   // the list -> the signature
+];
+const HEADLINES = [
+  [0.15, 2.9, "Too much to do?"],
+  [3.0, 5.9, "Don't hand AI everything."],
+  [6.0, 9.62, "Start with <em>one job.</em>"],
+  [10.0, 13.05, "AI writes the first draft."],
+  [13.2, 15.6, "You check it. You send it."],
+  [15.72, 19.22, "Then pick the next one."],
+];
+const $ = (q) => document.querySelector(q);
+const cl = (x) => Math.max(0, Math.min(1, x));
+const p = (t, a, b) => cl((t - a) / (b - a));
+const lerp = (a, b, m) => a + (b - a) * m;
+const eo3 = (x) => 1 - Math.pow(1 - x, 3);
+const eo5 = (x) => 1 - Math.pow(1 - x, 5);
+const ei3 = (x) => x * x * x;
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const css = (el, o) => { for (const k in o) el.style[k] = o[k]; };
+const mix = (a, b, m) => `color-mix(in srgb, ${b} ${(m * 100).toFixed(1)}%, ${a})`;
+
+// The owner's week, bottom of the pile first.
+const JOBS = [
+  ["Order stock", -70, -3], ["Reply to emails", 60, 2.5], ["Write the staff rota", -30, -2], ["Quote for a job", 80, 4],
+  ["Reply to reviews", -10, -2.5], ["Chase late invoices", 50, 3], ["Post on social media", -60, -4], ["Answer “Are you open?”", 20, 2], ["Write a job advert", -40, -3],
+];
+const ONE = 4;
+const DRAFT = ["Thanks,", "Dana.", "Sorry", "about", "the", "wait", "on", "Friday.", "We've", "added", "@", "at", "weekends.", "Hope", "to", "see", "you", "again", "soon."];
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const R = {};
+
+function build() {
+  R.chips = JOBS.map(([text, dx, rot], k) => {
+    const d = document.createElement("div"); d.className = "chip"; d.innerHTML = `<i></i><span>${text}</span>`;
+    $("#chips").appendChild(d);
+    return { el: d, dot: d.querySelector("i"), dx, rot, k, y: 1560 - k * 118 };
+  });
+  R.chips.forEach((c) => { c.w = c.el.offsetWidth; });
+  $("#draft").innerHTML = DRAFT.map((w, i) => w === "@"
+    ? `<span class="w" data-i="${i}"><span class="old">a second cook</span><span class="new" style="display:none">another server</span></span>`
+    : `<span class="w" data-i="${i}">${w}</span>`).join(" ");
+  R.words = [...document.querySelectorAll("#draft span.w")];
+  R.rows = [["Reply to reviews"], ["Chase late invoices"], ["Answer “Are you open?”"]].map(([text], k) => {
+    const d = document.createElement("div"); d.className = "row"; d.style.top = 700 + k * 186 + "px";
+    d.innerHTML = `<span class="c">${k === 0 ? TICK : ""}</span><span>${text}</span>${k === 1 ? '<span class="nx">Next</span>' : ""}`;
+    $("#rows").appendChild(d); return { el: d, c: d.querySelector(".c"), nx: d.querySelector(".nx") };
+  });
+  R.hl = HEADLINES.map(([a, b, html]) => { const d = document.createElement("div"); d.className = "h"; d.innerHTML = html; $("#hl").appendChild(d); return { el: d, a, b }; });
+  R.scenes = ["#s1", "#s2", "#s3", "#s4"].map($);
+}
+
+function scene1(t) {
+  for (const c of R.chips) {
+    const k = c.k, one = k === ONE;
+    // the pile is already growing when the film starts
+    const t0 = -0.62 + k * 0.3, u = p(t, t0, t0 + 0.42);
+    const land = Math.sin(p(t, t0 + 0.42, t0 + 0.72) * Math.PI);
+    let x = W / 2 + c.dx, y = lerp(-220, c.y, u * u), rot = c.rot, sc = 1, op = t < t0 ? 0 : 1;
+    // every job handed over at once: it does not hold
+    const all = p(t, 3.3 + k * 0.07, 3.46 + k * 0.07) * (1 - p(t, 4.9, 5.02));
+    const shake = p(t, 3.95, 4.85) * (1 - p(t, 4.9, 5.0));
+    x += shake * 17 * Math.sin(t * 61 + k * 1.9); rot += shake * 3.2 * Math.sin(t * 47 + k * 2.3);
+    const settle = Math.sin(p(t, 4.9, 5.25) * Math.PI); y += settle * (k % 2 ? 9 : -7);
+    let teal = all;
+    if (one) {
+      const pick = eo3(p(t, 6.2, 6.5)), go = eio(p(t, 7.5, 8.35));
+      teal = Math.max(teal, pick); sc = 1 + 0.1 * pick + 0.12 * go + 0.05 * Math.sin(p(t, 6.2, 6.6) * Math.PI);
+      rot = lerp(rot, 0, pick); x = lerp(x + 46 * pick, W / 2, go); y = lerp(y, 760, go);
+    } else {
+      const dim = eo3(p(t, 6.3, 6.7)); op *= lerp(1, 0.42, dim);
+      const j = k > ONE ? k - 1 : k, f = p(t, 7.3 + (7 - j) * 0.045, 8.0 + (7 - j) * 0.045);
+      y += f * f * 2100; rot += f * (k % 2 ? 26 : -22); x += f * (k % 2 ? 90 : -110);
+    }
+    css(c.el, { opacity: op, zIndex: one ? 5 : 1, background: mix("#fff", "#0e9f6e", teal), color: mix("#0f1b2d", "#fff", teal), borderColor: mix("#d9d5cb", "#0e9f6e", teal),
+      transform: `translate(${(x - c.w / 2).toFixed(2)}px, ${(y - 54).toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${(sc + 0.05 * land).toFixed(4)}, ${(sc - 0.06 * land).toFixed(4)})` });
+    c.dot.style.background = mix("#d9d5cb", "#fff", teal);
+  }
+}
+
+function scene2(t) {
+  const a = eo3(p(t, 9.7, 10.1)), b = eo3(p(t, 9.9, 10.3));
+  css($("#review"), { opacity: a, transform: `translateY(${(1 - a) * 50}px)` });
+  css($("#reply"), { opacity: b, transform: `translateY(${(1 - b) * 60}px)` });
+  const typed = (t - 10.5) / 0.105;                      // one word about every six frames
+  const swapped = t >= 13.95;
+  R.words.forEach((w, i) => { const e = cl(typed - i); w.style.opacity = eo3(e); });
+  const mark = eo3(p(t, 13.5, 13.7)) * (1 - eo3(p(t, 14.35, 14.7)));
+  const old = $("#draft .old"), nw = $("#draft .new");
+  old.style.display = swapped ? "none" : "inline"; nw.style.display = swapped ? "inline" : "none";
+  old.style.background = `rgba(242,169,59,${0.55 * mark})`; nw.style.background = `rgba(242,169,59,${0.55 * mark})`;
+  nw.style.fontWeight = 700;
+  $("#rlabel").textContent = swapped ? "YOUR REPLY" : "DRAFT REPLY";
+  $("#ai").style.opacity = swapped ? 0 : 1;
+  const s = $("#send"), si = eo3(p(t, 12.5, 12.8)), press = Math.sin(p(t, 14.55, 14.78) * Math.PI), sent = t >= 14.74, pop = p(t, 14.74, 15.0);
+  s.textContent = sent ? "✓ Sent" : "Send";
+  css(s, { opacity: si, background: sent ? "#dff3ea" : "#0e9f6e", color: sent ? "#0a6b4b" : "#fff", transform: `scale(${(sent ? lerp(0.86, 1, back(pop)) : 1 - 0.08 * press).toFixed(4)})` });
+}
+
+function scene3(t) {
+  R.rows.forEach((r, k) => {
+    const e = eo5(p(t, 15.6 + k * 0.09, 16.1 + k * 0.09));
+    const done = k === 0 ? p(t, 16.25, 16.55) : 0, next = k === 1 ? eo3(p(t, 17.35, 17.7)) : 0;
+    const bump = k === 1 ? Math.sin(p(t, 17.35, 17.85) * Math.PI) : 0;
+    const adv = eio(p(t, 18.2, 18.7));                     // the list moves up: the next job is now the job
+    css(r.el, { opacity: cl(e * 2.5) * (k === 2 ? lerp(0.62, 1, adv) : k === 0 ? 1 - adv : 1), transform: `translateY(${(1 - e) * 190 - adv * 186}px) scale(${1 + 0.035 * next + 0.03 * bump})`,
+      background: k === 0 ? mix("#fff", "#dff3ea", cl(done * 2)) : "#fff", borderColor: next ? mix("#d9d5cb", "#0e9f6e", next) : (k === 0 ? mix("#d9d5cb", "#9fd8c0", cl(done * 2)) : "#d9d5cb") });
+    if (k === 0) { css(r.c, { background: mix("#fff", "#0e9f6e", cl(done * 3)), borderColor: mix("#d9d5cb", "#0e9f6e", cl(done * 3)), transform: `scale(${done ? lerp(0.6, 1, back(done)) : 1})` }); r.c.firstChild.style.opacity = cl(done * 3); }
+    if (r.nx) css(r.nx, { opacity: cl(next * 2), transform: `scale(${lerp(0.6, 1, back(p(t, 17.4, 17.7)))})` });
+  });
+}
+
+function scene4(t) {
+  const m = p(t, 19.3, 19.8), w = eo3(p(t, 19.5, 19.9)), l = eo3(p(t, 19.85, 20.2));
+  css($("#mark"), { opacity: cl(m * 4), transform: `scale(${lerp(0.6, 1, back(eo3(m)))})` });
+  css($("#word"), { opacity: w, transform: `translateY(${(1 - w) * 26}px)`, filter: w < 1 ? `blur(${(1 - w) * 5}px)` : "none" });
+  css($("#line"), { opacity: l, transform: `translateY(${(1 - l) * 16}px)` });
+}
+
+function headline(t) {
+  for (const h of R.hl) {
+    if (!(t >= h.a && t < h.b)) { h.el.style.display = "none"; continue; }
+    const i = eo3(p(t, h.a, h.a + 0.2)), o = ei3(p(t, h.b - 0.13, h.b));
+    css(h.el, { display: "block", opacity: (i * (1 - o)).toFixed(3), transform: `translate(${((1 - i) * 18).toFixed(2)}px, ${(-o * 12).toFixed(2)}px)`, filter: i < 1 ? `blur(${((1 - i) * 5).toFixed(2)}px)` : "none" });
+  }
+}
+
+const FN = [scene1, scene2, scene3, scene4];
+window.seek = function (t, track = "full") {
+  let idx = 0;
+  for (const c of CUTS) if (t >= (track === "B" ? c.t : c.t + c.dur)) idx++;
+  const onlyH = track === "H";
+  $("#bg").style.display = onlyH ? "none" : "block";
+  R.scenes.forEach((s, k) => { s.style.display = !onlyH && k === idx ? "block" : "none"; });
+  if (!onlyH) FN[idx](t);
+  $("#hl").style.display = track === "A" || track === "B" ? "none" : "block";
+  headline(t);
+};
+window.FILM = { FPS, DURATION, CUTS, W, H };
+window.init = async function () { await document.fonts.load('800 100px "Public Sans"'); await document.fonts.ready; build(); window.seek(0); };
+</script>
+</body>
+</html>
