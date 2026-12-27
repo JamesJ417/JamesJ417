@@ -4,18 +4,20 @@
 <meta charset="utf-8">
 <title>SMB Sentinel: Answer every review</title>
 <style>
-@font-face { font-family: "Public Sans"; src: url("../assets/PublicSans.woff2") format("woff2"); font-weight: 100 900; }
-:root { --paper:#f5f3ee; --ink:#0f1b2d; --ink2:#44536a; --ink3:#6b7890; --line:#d9d5cb; --teal:#0e9f6e; --tealdark:#0a6b4b; --tealsoft:#dff3ea; --amber:#f2a93b; --ambersoft:#fdeccb; --red:#c8452c; --redsoft:#fbe4de; }
+@font-face { font-family: "Hanken"; src: url("../assets/brand/HankenGrotesk.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Newsreader"; src: url("../assets/brand/Newsreader.woff2") format("woff2"); font-weight: 200 800; }
+/* colours from smbsentinel.co */
+:root { --paper:#f6f3ea; --ink:#14181f; --ink2:#434a56; --ink3:#5f6672; --line:#dedacd; --navy:#0d1b31; --accent:#7d4f0c; --ambersoft2:#fdf1dc; --amber:#f2a541; --ambersoft:#fdeccb; --red:#a3271c; --redsoft:#fbe4de; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
-body { font-family: "Public Sans", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+body { font-family: "Hanken", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
 #stage { position: absolute; inset: 0; overflow: hidden; }
-#bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f7f5f0 0%, #f5f3ee 55%, #ebe6db 100%); }
+#bg { position: absolute; inset: 0; background: #f6f3ea; }
 .scene { position: absolute; inset: 0; }
 .abs { position: absolute; }
-em { font-style: normal; color: var(--teal); }
-#hl { position: absolute; left: 0; right: 0; top: 262px; height: 100px; }
-#hl .h { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 72px; line-height: 100px; letter-spacing: -0.022em; white-space: nowrap; }
+em { font-style: normal; color: #b06c0a; }
+#hl { position: absolute; left: 0; right: 0; top: 250px; height: 110px; }
+#hl .h { position: absolute; left: 0; right: 0; text-align: center; font-family: "Newsreader"; font-weight: 420; font-size: 88px; line-height: 110px; letter-spacing: -0.022em; white-space: nowrap; }
 .shadow { box-shadow: 0 2px 3px rgba(15,27,45,.06), 0 26px 44px -26px rgba(15,27,45,.35); }
 .stars { color: var(--amber); letter-spacing: 4px; } .stars b { color: var(--line); font-weight: 400; }
 
@@ -34,9 +36,9 @@ em { font-style: normal; color: var(--teal); }
 #owntx { left: 54px; right: 44px; top: 44px; font-size: 50px; font-weight: 600; line-height: 1.34; letter-spacing: -0.012em; }
 #owntx span { border-radius: 12px; padding: 0 8px; margin: 0 -8px; }
 #voice { left: 80px; top: 980px; width: 920px; height: 420px; background: #fff; border-radius: 30px; border: 2px solid var(--line); overflow: hidden; }
-#voice .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 16px; background: var(--teal); }
-.vchip { position: absolute; left: 64px; font-size: 44px; font-weight: 700; color: var(--tealdark); background: var(--tealsoft); border-radius: 44px; padding: 14px 36px; white-space: nowrap; transform-origin: left center; }
-#saved { right: 44px; top: 36px; font-size: 28px; font-weight: 800; color: #fff; background: var(--teal); border-radius: 24px; padding: 8px 22px; }
+#voice .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 16px; background: var(--amber); }
+.vchip { position: absolute; left: 64px; font-size: 44px; font-weight: 700; color: var(--accent); background: var(--ambersoft2); border-radius: 44px; padding: 14px 36px; white-space: nowrap; transform-origin: left center; }
+#saved { right: 44px; top: 36px; font-size: 28px; font-weight: 800; color: #fff; background: var(--navy); border-radius: 24px; padding: 8px 22px; }
 
 /* drafting (scene 3) */
 .rvc { position: absolute; left: 80px; top: 470px; width: 920px; height: 250px; background: #fff; border-radius: 30px; border: 2px solid var(--line); }
@@ -44,12 +46,12 @@ em { font-style: normal; color: var(--teal); }
 .rvc .tx { position: absolute; left: 50px; top: 106px; font-size: 48px; font-weight: 600; letter-spacing: -0.012em; white-space: nowrap; }
 .rvc .nm { position: absolute; left: 50px; top: 178px; font-size: 30px; color: var(--ink3); }
 #rp { left: 80px; top: 780px; width: 920px; height: 500px; background: #fff; border-radius: 30px; border: 2px solid var(--line); overflow: hidden; }
-#rp .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 16px; background: var(--teal); }
+#rp .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 16px; background: var(--amber); }
 .rpt { position: absolute; left: 64px; right: 54px; top: 104px; font-size: 46px; font-weight: 500; line-height: 1.36; }
 .rpt span { opacity: 0; }
-.tile { position: absolute; top: 1380px; width: 288px; height: 132px; border-radius: 26px; background: var(--tealsoft); border: 2px solid #9fd8c0; }
+.tile { position: absolute; top: 1380px; width: 288px; height: 132px; border-radius: 26px; background: var(--ambersoft2); border: 2px solid #f2a541; }
 .tile .stars { position: absolute; left: 0; right: 0; top: 18px; text-align: center; font-size: 30px; }
-.tile .lb { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-size: 30px; font-weight: 800; color: var(--tealdark); }
+.tile .lb { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-size: 30px; font-weight: 800; color: var(--accent); }
 .ap { position: absolute; left: 80px; width: 920px; height: 300px; background: #fff; border-radius: 30px; border: 3px solid var(--line); }
 .ap .who { position: absolute; left: 44px; top: 30px; font-size: 30px; color: var(--ink3); display: flex; gap: 18px; align-items: center; }
 .ap .who .stars { font-size: 32px; }
@@ -59,10 +61,11 @@ em { font-style: normal; color: var(--teal); }
 .promise { position: relative; border-radius: 10px; padding: 0 6px; margin: 0 -6px; white-space: nowrap; }
 .promise i { position: absolute; left: 0; right: 0; top: 54%; height: 5px; border-radius: 3px; background: var(--red); transform-origin: left center; }
 
-#end { position: absolute; inset: 0; background: var(--ink); }
-#mark { left: 440px; top: 620px; width: 200px; height: 200px; }
-#word { left: 0; right: 0; top: 862px; text-align: center; font-weight: 800; font-size: 124px; letter-spacing: -0.03em; color: #fff; white-space: nowrap; }
-#line { left: 0; right: 0; top: 1040px; text-align: center; font-size: 44px; font-weight: 500; color: #b9c6d8; white-space: nowrap; }
+#end { position: absolute; inset: 0; background: #0d1b31; }
+#logo { left: 115px; top: 620px; width: 850px; }
+#line { left: 0; right: 0; top: 990px; text-align: center; font-family: "Newsreader"; font-weight: 420; font-size: 66px; letter-spacing: -.02em; line-height: 1.18; color: #f4f0e5; }
+#url { left: 290px; top: 1218px; width: 500px; height: 116px; border-radius: 58px; background: var(--amber); color: #0d1b31; font-size: 46px; font-weight: 600; line-height: 112px; padding-left: 50px; }
+#url::after { content: ""; position: absolute; right: 48px; top: 49px; width: 18px; height: 18px; border-radius: 50%; background: #0d1b31; }
 </style>
 </head>
 <body>
@@ -72,21 +75,21 @@ em { font-style: normal; color: var(--teal); }
   <div class="scene" id="s2">
     <div class="abs eyebrow" style="left:84px;top:484px">A REPLY YOU WROTE</div>
     <div class="abs shadow" id="own"><div class="abs" id="owntx"><span id="m0">Cheers, Sam!</span> Glad you liked the prices. <span id="m1">See you Saturday.</span> <span id="m2">— Rosa</span></div></div>
-    <div class="abs shadow" id="voice"><div class="edge"></div><div class="abs eyebrow" style="left:64px;top:42px;color:var(--tealdark)">YOUR VOICE</div><div class="abs" id="saved">✓ Saved</div>
+    <div class="abs shadow" id="voice"><div class="edge"></div><div class="abs eyebrow" style="left:64px;top:42px;color:var(--accent)">YOUR VOICE</div><div class="abs" id="saved">✓ Saved</div>
       <div class="vchip" style="top:108px">Friendly</div><div class="vchip" style="top:208px">Short</div><div class="vchip" style="top:308px">Signs off as Rosa</div></div>
   </div>
   <div class="scene" id="s3">
     <div id="rvs"></div>
-    <div class="abs shadow" id="rp"><div class="edge"></div><div class="abs eyebrow" style="left:64px;top:42px;color:var(--tealdark)">DRAFT IN YOUR VOICE</div><div id="rpts"></div></div>
+    <div class="abs shadow" id="rp"><div class="edge"></div><div class="abs eyebrow" style="left:64px;top:42px;color:var(--accent)">DRAFT IN YOUR VOICE</div><div id="rpts"></div></div>
     <div id="tiles"></div>
     <div id="aps"></div>
   </div>
   <div class="scene" id="s4"><div class="count" id="c4"><span></span></div><div id="wall4"></div></div>
   <div class="scene" id="s5">
     <div id="end"></div>
-    <div class="abs" id="mark"><svg viewBox="0 0 100 100"><path d="M50 5 L89 19 V51 C89 76 71 92 50 98 C29 92 11 76 11 51 V19 Z" fill="#0e9f6e"/><circle cx="50" cy="49" r="19" fill="none" stroke="#fff" stroke-width="7"/><circle cx="50" cy="49" r="6.5" fill="#fff"/></svg></div>
-    <div class="abs" id="word">SMB Sentinel</div>
-    <div class="abs" id="line">Plain help with AI for small business.</div>
+    <img class="abs" id="logo" src="../assets/brand/logo-horizontal.png">
+    <div class="abs" id="line">AI writes the draft.<br>You approve it.</div>
+    <div class="abs" id="url">smbsentinel.co</div>
   </div>
   <div id="hl"></div>
 </div>
@@ -142,8 +145,8 @@ function wall(root) {
     root.appendChild(d); return { el: d, tag: d.querySelector(".tag") };
   });
 }
-function tag(el, replied) { el.textContent = replied ? "✓ Replied" : "No reply"; css(el, { background: replied ? "#dff3ea" : "#fbe4de", color: replied ? "#0a6b4b" : "#a13320" }); }
-function counter(el, n) { const s = el.firstChild; s.textContent = n + " unanswered"; css(s, { background: n ? "#c8452c" : "#0e9f6e", color: "#fff" }); }
+function tag(el, replied) { el.textContent = replied ? "✓ Replied" : "No reply"; css(el, { background: replied ? "#fdf1dc" : "#fbe4de", color: replied ? "#7d4f0c" : "#a3271c" }); }
+function counter(el, n) { const s = el.firstChild; s.textContent = n + " unanswered"; css(s, { background: n ? "#a3271c" : "#0d1b31", color: "#fff" }); }
 
 function build() {
   R.w1 = wall($("#wall1")); R.w4 = wall($("#wall4"));
@@ -184,7 +187,7 @@ function scene2(t) {
   css($("#voice"), { opacity: v, transform: `translateY(${(1 - v) * 60}px)` });
   [4.05, 4.75, 5.45].forEach((tm, k) => {
     const m = eo3(p(t, tm, tm + 0.22));
-    $("#m" + k).style.background = `rgba(14,159,110,${0.24 * m})`;
+    $("#m" + k).style.background = `rgba(242,165,65,${0.24 * m})`;
     const c = p(t, tm + 0.16, tm + 0.44);
     css(R.vchips[k], { opacity: cl(c * 4), transform: `scale(${lerp(0.5, 1, back(c))})` });
   });
@@ -212,13 +215,13 @@ function scene3(t) {
   const ticks = [15.4, 16.9, 17.45];
   R.ap.forEach((a, k) => {
     const e = eo5(p(t, 14.58 + k * 0.1, 15.08 + k * 0.1)), done = p(t, ticks[k], ticks[k] + 0.3), d2 = cl(done * 3);
-    css(a.el, { opacity: cl(e * 2.5), transform: `translateY(${(1 - e) * 260}px) scale(${1 + 0.025 * Math.sin(done * Math.PI)})`, background: mix("#fff", "#dff3ea", d2), borderColor: mix("#d9d5cb", "#0e9f6e", d2) });
-    css(a.c, { background: mix("#fff", "#0e9f6e", d2), borderColor: mix("#d9d5cb", "#0e9f6e", d2), transform: `scale(${done > 0 ? lerp(0.6, 1, back(done)) : 1})` });
+    css(a.el, { opacity: cl(e * 2.5), transform: `translateY(${(1 - e) * 260}px) scale(${1 + 0.025 * Math.sin(done * Math.PI)})`, background: mix("#fff", "#fdf1dc", d2), borderColor: mix("#dedacd", "#f2a541", d2) });
+    css(a.c, { background: mix("#fff", "#0d1b31", d2), borderColor: mix("#dedacd", "#0d1b31", d2), transform: `scale(${done > 0 ? lerp(0.6, 1, back(done)) : 1})` });
     a.c.firstChild.style.opacity = d2;
     if (a.pr) {     // the owner takes out a promise the AI made on their behalf
       const hl = eo3(p(t, 15.85, 16.05)), st = eo3(p(t, 16.3, 16.52));
-      a.pr.style.background = `rgba(242,169,59,${0.5 * hl * (1 - st * 0.8)})`;
-      a.pr.style.color = mix("#0f1b2d", "#9aa3b2", st);
+      a.pr.style.background = `rgba(242,165,65,${0.5 * hl * (1 - st * 0.8)})`;
+      a.pr.style.color = mix("#14181f", "#9aa3b2", st);
       a.pr.querySelector("i").style.transform = `scaleX(${st})`;
     }
   });
@@ -231,17 +234,17 @@ function scene4(t) {
     tag(m.tag, done);
     const f = p(t, tm, tm + 0.26);
     m.tag.style.transform = `scale(${done ? lerp(0.6, 1, back(f)) : 1})`;
-    m.el.style.borderColor = done ? "#9fd8c0" : "#d9d5cb";
+    m.el.style.borderColor = done ? "#f2a541" : "#dedacd";
   });
   counter($("#c4"), left);
   const z = p(t, 19.55, 19.85); $("#c4").firstChild.style.transform = `scale(${left === 0 ? lerp(0.8, 1, back(z)) : 1})`;
 }
 
 function scene5(t) {
-  const m = p(t, 21.1, 21.6), w = eo3(p(t, 21.3, 21.7)), l = eo3(p(t, 21.65, 22.0));
-  css($("#mark"), { opacity: cl(m * 4), transform: `scale(${lerp(0.6, 1, back(eo3(m)))})` });
-  css($("#word"), { opacity: w, transform: `translateY(${(1 - w) * 26}px)`, filter: w < 1 ? `blur(${(1 - w) * 5}px)` : "none" });
-  css($("#line"), { opacity: l, transform: `translateY(${(1 - l) * 16}px)` });
+  const z = 21.0, m = eo3(p(t, z + .12, z + .5)), l = eo3(p(t, z + .45, z + .8)), u = p(t, z + .75, z + 1.05);
+  css($("#logo"), { opacity: m, transform: `scale(${lerp(.92, 1, m)})` });
+  css($("#line"), { opacity: l, transform: `translateY(${(1 - l) * 20}px)` });
+  css($("#url"), { opacity: cl(u * 4), transform: `scale(${lerp(.8, 1, back(u))})` });
 }
 
 function headline(t) {
@@ -264,7 +267,7 @@ window.seek = function (t, track = "full") {
   headline(t);
 };
 window.FILM = { FPS, DURATION, CUTS, W, H };
-window.init = async function () { await document.fonts.load('800 100px "Public Sans"'); await document.fonts.ready; build(); window.seek(0); };
+window.init = async function () { await Promise.all([document.fonts.load('600 40px "Hanken"'), document.fonts.load('420 80px "Newsreader"'), ...[...document.images].map((i) => i.decode())]); await document.fonts.ready; build(); window.seek(0); };
 </script>
 </body>
 </html>

@@ -36,12 +36,11 @@ Each episode folder holds `film.html` (scenes, words and timing) and `score.py` 
 
 ## Notes
 
-- The SMB Sentinel shield, colours and the line "Plain help with AI for small business." in episodes 01 to 03 are
-  provisional designs. Episodes 04 and 05 use the real logo, colours and fonts from smbsentinel.co, kept in `assets/brand/`.
+- The logo, colours and fonts come from smbsentinel.co and are kept in `assets/brand/`.
 - Episode 04's shop, businesses, text messages and call record are illustrations, not real customers.
 - The reviews, reviewers, replies and the café owner "Rosa" in episodes 01 and 02 are invented examples.
 - The customer names, order number, login and payment details in episode 03 are invented; phone numbers use the 555 range kept for fiction.
   Its settings screen is an illustration, not any particular AI tool's.
-- Music and sound effects are original and synthesised in code. Typefaces: Public Sans, and in episodes 04 and 05
-  Newsreader and Hanken Grotesk (all SIL Open Font License 1.1).
+- Music and sound effects are original and synthesised in code. Typefaces: Newsreader and
+  Hanken Grotesk (both SIL Open Font License 1.1).
 - Compositing functions: Cinetic Studio by Leonxlnx (MIT).

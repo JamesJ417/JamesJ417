@@ -4,35 +4,37 @@
 <meta charset="utf-8">
 <title>SMB Sentinel: Start with one job</title>
 <style>
-@font-face { font-family: "Public Sans"; src: url("../assets/PublicSans.woff2") format("woff2"); font-weight: 100 900; }
-:root { --paper:#f5f3ee; --ink:#0f1b2d; --ink2:#44536a; --ink3:#6b7890; --line:#d9d5cb; --teal:#0e9f6e; --tealdark:#0a6b4b; --tealsoft:#dff3ea; --amber:#f2a93b; --ambersoft:#fdeccb; }
+@font-face { font-family: "Hanken"; src: url("../assets/brand/HankenGrotesk.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Newsreader"; src: url("../assets/brand/Newsreader.woff2") format("woff2"); font-weight: 200 800; }
+/* colours from smbsentinel.co */
+:root { --paper:#f6f3ea; --ink:#14181f; --ink2:#434a56; --ink3:#5f6672; --line:#dedacd; --navy:#0d1b31; --accent:#7d4f0c; --ambersoft2:#fdf1dc; --amber:#f2a541; --ambersoft:#fdeccb; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
-body { font-family: "Public Sans", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+body { font-family: "Hanken", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
 #stage { position: absolute; inset: 0; overflow: hidden; }
-#bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f7f5f0 0%, #f5f3ee 55%, #ebe6db 100%); }
+#bg { position: absolute; inset: 0; background: #f6f3ea; }
 .scene { position: absolute; inset: 0; }
 .abs { position: absolute; }
-em { font-style: normal; color: var(--teal); }
-#hl { position: absolute; left: 0; right: 0; top: 262px; height: 100px; }
-#hl .h { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 72px; line-height: 100px; letter-spacing: -0.022em; white-space: nowrap; }
+em { font-style: normal; color: #b06c0a; }
+#hl { position: absolute; left: 0; right: 0; top: 250px; height: 110px; }
+#hl .h { position: absolute; left: 0; right: 0; text-align: center; font-family: "Newsreader"; font-weight: 420; font-size: 88px; line-height: 110px; letter-spacing: -0.022em; white-space: nowrap; }
 
 .chip { position: absolute; left: 0; top: 0; height: 108px; padding: 0 50px 0 44px; border-radius: 54px; border: 2px solid var(--line); background: #fff; display: flex; align-items: center; gap: 22px; font-weight: 600; font-size: 46px; white-space: nowrap; box-shadow: 0 2px 3px rgba(15,27,45,.06), 0 18px 34px -18px rgba(15,27,45,.35); }
 .chip i { width: 22px; height: 22px; border-radius: 50%; background: var(--line); flex: none; }
 
 .card { position: absolute; left: 80px; width: 920px; background: #fff; border-radius: 30px; border: 2px solid var(--line); box-shadow: 0 2px 3px rgba(15,27,45,.06), 0 30px 50px -26px rgba(15,27,45,.35); overflow: hidden; }
 #tag { left: 0; right: 0; top: 452px; text-align: center; }
-#tag span { display: inline-flex; align-items: center; gap: 16px; background: var(--teal); color: #fff; font-weight: 700; font-size: 38px; border-radius: 44px; padding: 16px 38px; }
-#tag i { width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+#tag span { display: inline-flex; align-items: center; gap: 16px; background: var(--navy); color: #fff; font-weight: 700; font-size: 38px; border-radius: 44px; padding: 16px 38px; }
+#tag i { width: 16px; height: 16px; border-radius: 50%; background: var(--amber); }
 #review { top: 590px; height: 336px; }
 #stars { left: 54px; top: 40px; font-size: 54px; letter-spacing: 6px; color: var(--amber); }
 #stars b { color: var(--line); font-weight: 400; }
 #rtext { left: 54px; right: 50px; top: 118px; font-size: 46px; font-weight: 600; line-height: 1.24; letter-spacing: -0.01em; }
 #rmeta { left: 54px; top: 252px; font-size: 30px; color: var(--ink3); }
 #reply { top: 972px; height: 548px; }
-#reply .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 16px; background: var(--teal); }
-#rlabel { left: 64px; top: 42px; font-size: 28px; font-weight: 800; letter-spacing: .1em; color: var(--tealdark); }
-#ai { right: 50px; top: 34px; font-size: 26px; font-weight: 800; color: var(--tealdark); background: var(--tealsoft); border-radius: 22px; padding: 8px 20px; }
+#reply .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 16px; background: var(--amber); }
+#rlabel { left: 64px; top: 42px; font-size: 28px; font-weight: 800; letter-spacing: .1em; color: var(--accent); }
+#ai { right: 50px; top: 34px; font-size: 26px; font-weight: 800; color: var(--accent); background: var(--ambersoft2); border-radius: 22px; padding: 8px 20px; }
 #draft { left: 64px; right: 54px; top: 100px; font-size: 43px; font-weight: 500; line-height: 1.36; }
 #draft span.w { opacity: 0; }
 #draft .old, #draft .new { border-radius: 10px; padding: 0 6px; margin: 0 -6px; }
@@ -43,10 +45,11 @@ em { font-style: normal; color: var(--teal); }
 .row .c svg { width: 40px; height: 40px; }
 .row .nx { margin-left: auto; font-size: 30px; font-weight: 800; color: #5a3b00; background: var(--amber); border-radius: 26px; padding: 8px 24px; }
 
-#end { position: absolute; inset: 0; background: var(--ink); }
-#mark { left: 440px; top: 620px; width: 200px; height: 200px; }
-#word { left: 0; right: 0; top: 862px; text-align: center; font-weight: 800; font-size: 124px; letter-spacing: -0.03em; color: #fff; white-space: nowrap; }
-#line { left: 0; right: 0; top: 1040px; text-align: center; font-size: 44px; font-weight: 500; color: #b9c6d8; white-space: nowrap; }
+#end { position: absolute; inset: 0; background: #0d1b31; }
+#logo { left: 115px; top: 620px; width: 850px; }
+#line { left: 0; right: 0; top: 990px; text-align: center; font-family: "Newsreader"; font-weight: 420; font-size: 66px; letter-spacing: -.02em; line-height: 1.18; color: #f4f0e5; }
+#url { left: 290px; top: 1218px; width: 500px; height: 116px; border-radius: 58px; background: var(--amber); color: #0d1b31; font-size: 46px; font-weight: 600; line-height: 112px; padding-left: 50px; }
+#url::after { content: ""; position: absolute; right: 48px; top: 49px; width: 18px; height: 18px; border-radius: 50%; background: #0d1b31; }
 </style>
 </head>
 <body>
@@ -71,9 +74,9 @@ em { font-style: normal; color: var(--teal); }
   <div class="scene" id="s3"><div id="rows"></div></div>
   <div class="scene" id="s4">
     <div id="end"></div>
-    <div class="abs" id="mark"><svg viewBox="0 0 100 100"><path d="M50 5 L89 19 V51 C89 76 71 92 50 98 C29 92 11 76 11 51 V19 Z" fill="#0e9f6e"/><circle cx="50" cy="49" r="19" fill="none" stroke="#fff" stroke-width="7"/><circle cx="50" cy="49" r="6.5" fill="#fff"/></svg></div>
-    <div class="abs" id="word">SMB Sentinel</div>
-    <div class="abs" id="line">Plain help with AI for small business.</div>
+    <img class="abs" id="logo" src="../assets/brand/logo-horizontal.png">
+    <div class="abs" id="line">Start with one job.<br>Then pick the next.</div>
+    <div class="abs" id="url">smbsentinel.co</div>
   </div>
   <div id="hl"></div>
 </div>
@@ -89,7 +92,7 @@ const CUTS = [
 ];
 const HEADLINES = [
   [0.15, 2.9, "Too much to do?"],
-  [3.0, 5.9, "Don't hand AI everything."],
+  [3.0, 5.9, "Don’t hand AI everything."],
   [6.0, 9.62, "Start with <em>one job.</em>"],
   [10.0, 13.05, "AI writes the first draft."],
   [13.2, 15.6, "You check it. You send it."],
@@ -159,9 +162,9 @@ function scene1(t) {
       const j = k > ONE ? k - 1 : k, f = p(t, 7.3 + (7 - j) * 0.045, 8.0 + (7 - j) * 0.045);
       y += f * f * 2100; rot += f * (k % 2 ? 26 : -22); x += f * (k % 2 ? 90 : -110);
     }
-    css(c.el, { opacity: op, zIndex: one ? 5 : 1, background: mix("#fff", "#0e9f6e", teal), color: mix("#0f1b2d", "#fff", teal), borderColor: mix("#d9d5cb", "#0e9f6e", teal),
+    css(c.el, { opacity: op, zIndex: one ? 5 : 1, background: mix("#fff", "#0d1b31", teal), color: mix("#14181f", "#fff", teal), borderColor: mix("#dedacd", "#0d1b31", teal),
       transform: `translate(${(x - c.w / 2).toFixed(2)}px, ${(y - 54).toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${(sc + 0.05 * land).toFixed(4)}, ${(sc - 0.06 * land).toFixed(4)})` });
-    c.dot.style.background = mix("#d9d5cb", "#fff", teal);
+    c.dot.style.background = mix("#dedacd", "#f2a541", teal);
   }
 }
 
@@ -175,13 +178,13 @@ function scene2(t) {
   const mark = eo3(p(t, 13.5, 13.7)) * (1 - eo3(p(t, 14.35, 14.7)));
   const old = $("#draft .old"), nw = $("#draft .new");
   old.style.display = swapped ? "none" : "inline"; nw.style.display = swapped ? "inline" : "none";
-  old.style.background = `rgba(242,169,59,${0.55 * mark})`; nw.style.background = `rgba(242,169,59,${0.55 * mark})`;
+  old.style.background = `rgba(242,165,65,${0.55 * mark})`; nw.style.background = `rgba(242,165,65,${0.55 * mark})`;
   nw.style.fontWeight = 700;
   $("#rlabel").textContent = swapped ? "YOUR REPLY" : "DRAFT REPLY";
   $("#ai").style.opacity = swapped ? 0 : 1;
   const s = $("#send"), si = eo3(p(t, 12.5, 12.8)), press = Math.sin(p(t, 14.55, 14.78) * Math.PI), sent = t >= 14.74, pop = p(t, 14.74, 15.0);
   s.textContent = sent ? "✓ Sent" : "Send";
-  css(s, { opacity: si, background: sent ? "#dff3ea" : "#0e9f6e", color: sent ? "#0a6b4b" : "#fff", transform: `scale(${(sent ? lerp(0.86, 1, back(pop)) : 1 - 0.08 * press).toFixed(4)})` });
+  css(s, { opacity: si, background: sent ? "#fdf1dc" : "#0d1b31", color: sent ? "#7d4f0c" : "#fff", transform: `scale(${(sent ? lerp(0.86, 1, back(pop)) : 1 - 0.08 * press).toFixed(4)})` });
 }
 
 function scene3(t) {
@@ -191,17 +194,17 @@ function scene3(t) {
     const bump = k === 1 ? Math.sin(p(t, 17.35, 17.85) * Math.PI) : 0;
     const adv = eio(p(t, 18.2, 18.7));                     // the list moves up: the next job is now the job
     css(r.el, { opacity: cl(e * 2.5) * (k === 2 ? lerp(0.62, 1, adv) : k === 0 ? 1 - adv : 1), transform: `translateY(${(1 - e) * 190 - adv * 186}px) scale(${1 + 0.035 * next + 0.03 * bump})`,
-      background: k === 0 ? mix("#fff", "#dff3ea", cl(done * 2)) : "#fff", borderColor: next ? mix("#d9d5cb", "#0e9f6e", next) : (k === 0 ? mix("#d9d5cb", "#9fd8c0", cl(done * 2)) : "#d9d5cb") });
-    if (k === 0) { css(r.c, { background: mix("#fff", "#0e9f6e", cl(done * 3)), borderColor: mix("#d9d5cb", "#0e9f6e", cl(done * 3)), transform: `scale(${done ? lerp(0.6, 1, back(done)) : 1})` }); r.c.firstChild.style.opacity = cl(done * 3); }
+      background: k === 0 ? mix("#fff", "#fdf1dc", cl(done * 2)) : "#fff", borderColor: next ? mix("#dedacd", "#f2a541", next) : (k === 0 ? mix("#dedacd", "#f2a541", cl(done * 2)) : "#dedacd") });
+    if (k === 0) { css(r.c, { background: mix("#fff", "#0d1b31", cl(done * 3)), borderColor: mix("#dedacd", "#0d1b31", cl(done * 3)), transform: `scale(${done ? lerp(0.6, 1, back(done)) : 1})` }); r.c.firstChild.style.opacity = cl(done * 3); }
     if (r.nx) css(r.nx, { opacity: cl(next * 2), transform: `scale(${lerp(0.6, 1, back(p(t, 17.4, 17.7)))})` });
   });
 }
 
 function scene4(t) {
-  const m = p(t, 19.3, 19.8), w = eo3(p(t, 19.5, 19.9)), l = eo3(p(t, 19.85, 20.2));
-  css($("#mark"), { opacity: cl(m * 4), transform: `scale(${lerp(0.6, 1, back(eo3(m)))})` });
-  css($("#word"), { opacity: w, transform: `translateY(${(1 - w) * 26}px)`, filter: w < 1 ? `blur(${(1 - w) * 5}px)` : "none" });
-  css($("#line"), { opacity: l, transform: `translateY(${(1 - l) * 16}px)` });
+  const z = 19.2, m = eo3(p(t, z + .12, z + .5)), l = eo3(p(t, z + .45, z + .8)), u = p(t, z + .75, z + 1.05);
+  css($("#logo"), { opacity: m, transform: `scale(${lerp(.92, 1, m)})` });
+  css($("#line"), { opacity: l, transform: `translateY(${(1 - l) * 20}px)` });
+  css($("#url"), { opacity: cl(u * 4), transform: `scale(${lerp(.8, 1, back(u))})` });
 }
 
 function headline(t) {
@@ -224,7 +227,7 @@ window.seek = function (t, track = "full") {
   headline(t);
 };
 window.FILM = { FPS, DURATION, CUTS, W, H };
-window.init = async function () { await document.fonts.load('800 100px "Public Sans"'); await document.fonts.ready; build(); window.seek(0); };
+window.init = async function () { await Promise.all([document.fonts.load('600 40px "Hanken"'), document.fonts.load('420 80px "Newsreader"'), ...[...document.images].map((i) => i.decode())]); await document.fonts.ready; build(); window.seek(0); };
 </script>
 </body>
 </html>
