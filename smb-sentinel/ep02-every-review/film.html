@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SMB Sentinel: Answer every review</title>
+<style>
+@font-face { font-family: "Public Sans"; src: url("../assets/PublicSans.woff2") format("woff2"); font-weight: 100 900; }
+:root { --paper:#f5f3ee; --ink:#0f1b2d; --ink2:#44536a; --ink3:#6b7890; --line:#d9d5cb; --teal:#0e9f6e; --tealdark:#0a6b4b; --tealsoft:#dff3ea; --amber:#f2a93b; --ambersoft:#fdeccb; --red:#c8452c; --redsoft:#fbe4de; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+body { font-family: "Public Sans", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; }
+#bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f7f5f0 0%, #f5f3ee 55%, #ebe6db 100%); }
+.scene { position: absolute; inset: 0; }
+.abs { position: absolute; }
+em { font-style: normal; color: var(--teal); }
+#hl { position: absolute; left: 0; right: 0; top: 262px; height: 100px; }
+#hl .h { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 72px; line-height: 100px; letter-spacing: -0.022em; white-space: nowrap; }
+.shadow { box-shadow: 0 2px 3px rgba(15,27,45,.06), 0 26px 44px -26px rgba(15,27,45,.35); }
+.stars { color: var(--amber); letter-spacing: 4px; } .stars b { color: var(--line); font-weight: 400; }
+
+/* the wall of reviews (scenes 1 and 4) */
+.count { position: absolute; left: 0; right: 0; top: 392px; text-align: center; }
+.count span { display: inline-block; font-size: 34px; font-weight: 800; border-radius: 30px; padding: 10px 30px; }
+.mini { position: absolute; left: 80px; width: 920px; height: 158px; background: #fff; border-radius: 26px; border: 2px solid var(--line); }
+.mini .stars { position: absolute; left: 36px; top: 22px; font-size: 34px; }
+.mini .tx { position: absolute; left: 36px; top: 70px; font-size: 40px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.mini .nm { position: absolute; left: 252px; top: 30px; font-size: 26px; color: var(--ink3); }
+.mini .tag { position: absolute; right: 30px; top: 24px; font-size: 26px; font-weight: 800; border-radius: 22px; padding: 7px 20px; white-space: nowrap; }
+
+/* your voice (scene 2) */
+.eyebrow { font-size: 28px; font-weight: 800; letter-spacing: .1em; color: var(--ink3); }
+#own { left: 80px; top: 540px; width: 920px; height: 330px; background: #fff; border-radius: 30px; border: 2px solid var(--line); }
+#owntx { left: 54px; right: 44px; top: 44px; font-size: 50px; font-weight: 600; line-height: 1.34; letter-spacing: -0.012em; }
+#owntx span { border-radius: 12px; padding: 0 8px; margin: 0 -8px; }
+#voice { left: 80px; top: 980px; width: 920px; height: 420px; background: #fff; border-radius: 30px; border: 2px solid var(--line); overflow: hidden; }
+#voice .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 16px; background: var(--teal); }
+.vchip { position: absolute; left: 64px; font-size: 44px; font-weight: 700; color: var(--tealdark); background: var(--tealsoft); border-radius: 44px; padding: 14px 36px; white-space: nowrap; transform-origin: left center; }
+#saved { right: 44px; top: 36px; font-size: 28px; font-weight: 800; color: #fff; background: var(--teal); border-radius: 24px; padding: 8px 22px; }
+
+/* drafting (scene 3) */
+.rvc { position: absolute; left: 80px; top: 470px; width: 920px; height: 250px; background: #fff; border-radius: 30px; border: 2px solid var(--line); }
+.rvc .stars { position: absolute; left: 50px; top: 34px; font-size: 50px; letter-spacing: 6px; }
+.rvc .tx { position: absolute; left: 50px; top: 106px; font-size: 48px; font-weight: 600; letter-spacing: -0.012em; white-space: nowrap; }
+.rvc .nm { position: absolute; left: 50px; top: 178px; font-size: 30px; color: var(--ink3); }
+#rp { left: 80px; top: 780px; width: 920px; height: 500px; background: #fff; border-radius: 30px; border: 2px solid var(--line); overflow: hidden; }
+#rp .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 16px; background: var(--teal); }
+.rpt { position: absolute; left: 64px; right: 54px; top: 104px; font-size: 46px; font-weight: 500; line-height: 1.36; }
+.rpt span { opacity: 0; }
+.tile { position: absolute; top: 1380px; width: 288px; height: 132px; border-radius: 26px; background: var(--tealsoft); border: 2px solid #9fd8c0; }
+.tile .stars { position: absolute; left: 0; right: 0; top: 18px; text-align: center; font-size: 30px; }
+.tile .lb { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-size: 30px; font-weight: 800; color: var(--tealdark); }
+.ap { position: absolute; left: 80px; width: 920px; height: 300px; background: #fff; border-radius: 30px; border: 3px solid var(--line); }
+.ap .who { position: absolute; left: 44px; top: 30px; font-size: 30px; color: var(--ink3); display: flex; gap: 18px; align-items: center; }
+.ap .who .stars { font-size: 32px; }
+.ap .tx { position: absolute; left: 44px; right: 150px; top: 84px; font-size: 37px; font-weight: 500; line-height: 1.34; }
+.ap .c { position: absolute; right: 40px; top: 108px; width: 84px; height: 84px; border-radius: 50%; border: 4px solid var(--line); display: grid; place-items: center; }
+.ap .c svg { width: 50px; height: 50px; }
+.promise { position: relative; border-radius: 10px; padding: 0 6px; margin: 0 -6px; white-space: nowrap; }
+.promise i { position: absolute; left: 0; right: 0; top: 54%; height: 5px; border-radius: 3px; background: var(--red); transform-origin: left center; }
+
+#end { position: absolute; inset: 0; background: var(--ink); }
+#mark { left: 440px; top: 620px; width: 200px; height: 200px; }
+#word { left: 0; right: 0; top: 862px; text-align: center; font-weight: 800; font-size: 124px; letter-spacing: -0.03em; color: #fff; white-space: nowrap; }
+#line { left: 0; right: 0; top: 1040px; text-align: center; font-size: 44px; font-weight: 500; color: #b9c6d8; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div class="scene" id="s1"><div class="count" id="c1"><span></span></div><div id="wall1"></div></div>
+  <div class="scene" id="s2">
+    <div class="abs eyebrow" style="left:84px;top:484px">A REPLY YOU WROTE</div>
+    <div class="abs shadow" id="own"><div class="abs" id="owntx"><span id="m0">Cheers, Sam!</span> Glad you liked the prices. <span id="m1">See you Saturday.</span> <span id="m2">— Rosa</span></div></div>
+    <div class="abs shadow" id="voice"><div class="edge"></div><div class="abs eyebrow" style="left:64px;top:42px;color:var(--tealdark)">YOUR VOICE</div><div class="abs" id="saved">✓ Saved</div>
+      <div class="vchip" style="top:108px">Friendly</div><div class="vchip" style="top:208px">Short</div><div class="vchip" style="top:308px">Signs off as Rosa</div></div>
+  </div>
+  <div class="scene" id="s3">
+    <div id="rvs"></div>
+    <div class="abs shadow" id="rp"><div class="edge"></div><div class="abs eyebrow" style="left:64px;top:42px;color:var(--tealdark)">DRAFT IN YOUR VOICE</div><div id="rpts"></div></div>
+    <div id="tiles"></div>
+    <div id="aps"></div>
+  </div>
+  <div class="scene" id="s4"><div class="count" id="c4"><span></span></div><div id="wall4"></div></div>
+  <div class="scene" id="s5">
+    <div id="end"></div>
+    <div class="abs" id="mark"><svg viewBox="0 0 100 100"><path d="M50 5 L89 19 V51 C89 76 71 92 50 98 C29 92 11 76 11 51 V19 Z" fill="#0e9f6e"/><circle cx="50" cy="49" r="19" fill="none" stroke="#fff" stroke-width="7"/><circle cx="50" cy="49" r="6.5" fill="#fff"/></svg></div>
+    <div class="abs" id="word">SMB Sentinel</div>
+    <div class="abs" id="line">Plain help with AI for small business.</div>
+  </div>
+  <div id="hl"></div>
+</div>
+<script>
+"use strict";
+const FPS = 60, DURATION = 24.0, W = 1080, H = 1920;
+// A cut with a duration is finished in compose.py (tracks A, B and H).
+const CUTS = [
+  { t: 3.0,  dur: 0.3, fx: "coarse" },   // the pile -> one reply the owner wrote
+  { t: 7.0,  dur: 0,   fx: "cut"    },   // the voice -> drafting
+  { t: 18.5, dur: 0.4, fx: "split"  },   // approved -> the wall again
+  { t: 21.0, dur: 0.3, fx: "coarse" },   // the wall -> the signature
+];
+const HEADLINES = [
+  [0.15, 2.9, "Reviews piling up?"],
+  [3.12, 6.9, "Show AI how you talk."],
+  [7.0, 9.4, "Thank the happy ones."],
+  [9.5, 11.9, "Own the slow night."],
+  [12.0, 14.4, "Never argue back."],
+  [14.5, 18.52, "You approve <em>every one.</em>"],
+  [18.9, 21.02, "Every review answered."],
+];
+const $ = (q) => document.querySelector(q);
+const cl = (x) => Math.max(0, Math.min(1, x));
+const p = (t, a, b) => cl((t - a) / (b - a));
+const lerp = (a, b, m) => a + (b - a) * m;
+const eo3 = (x) => 1 - Math.pow(1 - x, 3);
+const eo5 = (x) => 1 - Math.pow(1 - x, 5);
+const ei3 = (x) => x * x * x;
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const css = (el, o) => { for (const k in o) el.style[k] = o[k]; };
+const mix = (a, b, m) => `color-mix(in srgb, ${b} ${(m * 100).toFixed(1)}%, ${a})`;
+const stars = (n) => `<span class="stars">${"★".repeat(n)}<b>${"★".repeat(5 - n)}</b></span>`;
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+// Invented reviews of an invented café. Any match with real people is unintended.
+const REVIEWS = [
+  [5, "Best cubano in town!", "Leo R."], [3, "Good food. Waited 40 minutes.", "Priya S."], [1, "Rude staff. Never again.", "Marcus T."],
+  [4, "Great coffee, tiny tables.", "Ana G."], [5, "The flan! Unreal.", "Joe K."], [2, "Order was wrong twice.", "Dee W."], [4, "Friendly team, fair prices.", "Sam O."],
+];
+const REPLIES = [
+  "Cheers, Leo! That made our day. See you soon. — Rosa",
+  "Sorry about the wait, Priya. We've added staff on Fridays. Next coffee's on us. — Rosa",
+  "I'm sorry, Marcus. That's not us at our best. Call me and I'll put it right. — Rosa",
+];
+const T0 = 7.0, RD = 2.5, R = {};
+
+function wall(root) {
+  return REVIEWS.map(([n, tx, nm], k) => {
+    const d = document.createElement("div"); d.className = "mini shadow"; d.style.top = 478 + k * 176 + "px";
+    d.innerHTML = `${stars(n)}<span class="nm">${nm}</span><span class="tx">${tx}</span><span class="tag"></span>`;
+    root.appendChild(d); return { el: d, tag: d.querySelector(".tag") };
+  });
+}
+function tag(el, replied) { el.textContent = replied ? "✓ Replied" : "No reply"; css(el, { background: replied ? "#dff3ea" : "#fbe4de", color: replied ? "#0a6b4b" : "#a13320" }); }
+function counter(el, n) { const s = el.firstChild; s.textContent = n + " unanswered"; css(s, { background: n ? "#c8452c" : "#0e9f6e", color: "#fff" }); }
+
+function build() {
+  R.w1 = wall($("#wall1")); R.w4 = wall($("#wall4"));
+  R.rv = REVIEWS.slice(0, 3).map(([n, tx, nm]) => { const d = document.createElement("div"); d.className = "rvc shadow"; d.innerHTML = `${stars(n)}<span class="tx">${tx}</span><span class="nm">${nm}</span>`; $("#rvs").appendChild(d); return d; });
+  R.rp = REPLIES.map((r) => { const d = document.createElement("div"); d.className = "rpt"; d.innerHTML = r.split(" ").map((w) => `<span>${w}</span>`).join(" "); $("#rpts").appendChild(d); return { el: d, w: [...d.children] }; });
+  R.tiles = REVIEWS.slice(0, 3).map(([n], k) => { const d = document.createElement("div"); d.className = "tile"; d.style.left = 80 + k * 316 + "px"; d.innerHTML = `${stars(n)}<span class="lb">Draft ready</span>`; $("#tiles").appendChild(d); return d; });
+  R.ap = REPLIES.map((r, k) => {
+    const d = document.createElement("div"); d.className = "ap shadow"; d.style.top = 470 + k * 330 + "px";
+    const text = k === 1 ? r.replace("Next coffee's on us.", '<span class="promise">Next coffee\'s on us.<i></i></span>') : r;
+    d.innerHTML = `<span class="who">${stars(REVIEWS[k][0])}${REVIEWS[k][2]}</span><div class="tx">${text}</div><span class="c">${TICK}</span>`;
+    $("#aps").appendChild(d); return { el: d, c: d.querySelector(".c"), pr: d.querySelector(".promise") };
+  });
+  R.vchips = [...document.querySelectorAll(".vchip")];
+  R.hl = HEADLINES.map(([a, b, html]) => { const d = document.createElement("div"); d.className = "h"; d.innerHTML = html; $("#hl").appendChild(d); return { el: d, a, b }; });
+  R.scenes = ["#s1", "#s2", "#s3", "#s4", "#s5"].map($);
+}
+
+function scene1(t) {
+  // reviews keep arriving from both sides; nobody has answered one
+  let n = 0;
+  R.w1.forEach((m, k) => {
+    const t0 = -0.5 + k * 0.36, e = eo5(p(t, t0, t0 + 0.42));
+    if (t >= t0 + 0.2) n++;
+    const side = k % 2 ? 1 : -1, land = Math.sin(p(t, t0 + 0.3, t0 + 0.62) * Math.PI);
+    css(m.el, { opacity: t < t0 ? 0 : 1, transform: `translateX(${((1 - e) * 1150 * side).toFixed(1)}px) rotate(${((1 - e) * 7 * side + land * -1.2 * side).toFixed(2)}deg)` });
+    tag(m.tag, false);
+    const ti = p(t, t0 + 0.38, t0 + 0.6); css(m.tag, { opacity: cl(ti * 3), transform: `scale(${lerp(0.6, 1, back(ti))})` });
+  });
+  counter($("#c1"), Math.max(1, n));
+  const bump = Math.sin(((t + 0.5) / 0.36 % 1) * Math.PI) * (t < 2.1 ? 1 : 0);
+  $("#c1").firstChild.style.transform = `scale(${1 + 0.1 * bump})`;
+}
+
+function scene2(t) {
+  const a = eo3(p(t, 3.0, 3.4));
+  css($("#own"), { opacity: a, transform: `translateY(${(1 - a) * 40}px)` });
+  const v = eo3(p(t, 3.7, 4.05));
+  css($("#voice"), { opacity: v, transform: `translateY(${(1 - v) * 60}px)` });
+  [4.05, 4.75, 5.45].forEach((tm, k) => {
+    const m = eo3(p(t, tm, tm + 0.22));
+    $("#m" + k).style.background = `rgba(14,159,110,${0.24 * m})`;
+    const c = p(t, tm + 0.16, tm + 0.44);
+    css(R.vchips[k], { opacity: cl(c * 4), transform: `scale(${lerp(0.5, 1, back(c))})` });
+  });
+  const s = p(t, 6.15, 6.42); css($("#saved"), { opacity: cl(s * 4), transform: `scale(${lerp(0.6, 1, back(s))})` });
+}
+
+function scene3(t) {
+  const exit = eo3(p(t, 14.5, 14.8));
+  R.rv.forEach((d, k) => {
+    const T = T0 + RD * k, i = k ? eo5(p(t, T - 0.02, T + 0.36)) : eo5(p(t, T - 0.05, T + 0.3)), o = k < 2 ? eio(p(t, T + RD - 0.2, T + RD + 0.08)) : 0;   // gone before the next one is across
+    css(d, { opacity: (t < T - 0.05 ? 0 : 1) * (1 - exit) * (o >= 1 ? 0 : 1), transform: `translate(${((1 - i) * 1100 - o * 1100).toFixed(1)}px, ${-exit * 70}px)` });
+  });
+  css($("#rp"), { opacity: eo3(p(t, 7.02, 7.3)) * (1 - exit), transform: `translateY(${-exit * 70}px)` });
+  R.rp.forEach((r, k) => {
+    const T = T0 + RD * k, on = t >= T && t < T + RD;
+    r.el.style.display = on ? "block" : "none";
+    if (!on) return;
+    const typed = (t - (T + 0.42)) / 0.07, fade = 1 - p(t, T + RD - 0.12, T + RD);
+    r.w.forEach((w, i) => { w.style.opacity = eo3(cl(typed - i)) * fade; });
+  });
+  R.tiles.forEach((d, k) => {
+    const T = T0 + RD * k, pop = p(t, T + 2.05, T + 2.32);
+    css(d, { opacity: cl(pop * 4) * (1 - eo3(p(t, 14.5, 14.72))), transform: `scale(${lerp(0.5, 1, back(pop))})` });
+  });
+  const ticks = [15.4, 16.9, 17.45];
+  R.ap.forEach((a, k) => {
+    const e = eo5(p(t, 14.58 + k * 0.1, 15.08 + k * 0.1)), done = p(t, ticks[k], ticks[k] + 0.3), d2 = cl(done * 3);
+    css(a.el, { opacity: cl(e * 2.5), transform: `translateY(${(1 - e) * 260}px) scale(${1 + 0.025 * Math.sin(done * Math.PI)})`, background: mix("#fff", "#dff3ea", d2), borderColor: mix("#d9d5cb", "#0e9f6e", d2) });
+    css(a.c, { background: mix("#fff", "#0e9f6e", d2), borderColor: mix("#d9d5cb", "#0e9f6e", d2), transform: `scale(${done > 0 ? lerp(0.6, 1, back(done)) : 1})` });
+    a.c.firstChild.style.opacity = d2;
+    if (a.pr) {     // the owner takes out a promise the AI made on their behalf
+      const hl = eo3(p(t, 15.85, 16.05)), st = eo3(p(t, 16.3, 16.52));
+      a.pr.style.background = `rgba(242,169,59,${0.5 * hl * (1 - st * 0.8)})`;
+      a.pr.style.color = mix("#0f1b2d", "#9aa3b2", st);
+      a.pr.querySelector("i").style.transform = `scaleX(${st})`;
+    }
+  });
+}
+
+function scene4(t) {
+  let left = 7;
+  R.w4.forEach((m, k) => {
+    const tm = 18.95 + k * 0.085, done = t >= tm; if (done) left--;
+    tag(m.tag, done);
+    const f = p(t, tm, tm + 0.26);
+    m.tag.style.transform = `scale(${done ? lerp(0.6, 1, back(f)) : 1})`;
+    m.el.style.borderColor = done ? "#9fd8c0" : "#d9d5cb";
+  });
+  counter($("#c4"), left);
+  const z = p(t, 19.55, 19.85); $("#c4").firstChild.style.transform = `scale(${left === 0 ? lerp(0.8, 1, back(z)) : 1})`;
+}
+
+function scene5(t) {
+  const m = p(t, 21.1, 21.6), w = eo3(p(t, 21.3, 21.7)), l = eo3(p(t, 21.65, 22.0));
+  css($("#mark"), { opacity: cl(m * 4), transform: `scale(${lerp(0.6, 1, back(eo3(m)))})` });
+  css($("#word"), { opacity: w, transform: `translateY(${(1 - w) * 26}px)`, filter: w < 1 ? `blur(${(1 - w) * 5}px)` : "none" });
+  css($("#line"), { opacity: l, transform: `translateY(${(1 - l) * 16}px)` });
+}
+
+function headline(t) {
+  for (const h of R.hl) {
+    if (!(t >= h.a && t < h.b)) { h.el.style.display = "none"; continue; }
+    const i = eo3(p(t, h.a, h.a + 0.2)), o = ei3(p(t, h.b - 0.13, h.b));
+    css(h.el, { display: "block", opacity: (i * (1 - o)).toFixed(3), transform: `translate(${((1 - i) * 18).toFixed(2)}px, ${(-o * 12).toFixed(2)}px)`, filter: i < 1 ? `blur(${((1 - i) * 5).toFixed(2)}px)` : "none" });
+  }
+}
+
+const FN = [scene1, scene2, scene3, scene4, scene5];
+window.seek = function (t, track = "full") {
+  let idx = 0;
+  for (const c of CUTS) if (t >= (track === "B" ? c.t : c.t + c.dur)) idx++;
+  const onlyH = track === "H";
+  $("#bg").style.display = onlyH ? "none" : "block";
+  R.scenes.forEach((s, k) => { s.style.display = !onlyH && k === idx ? "block" : "none"; });
+  if (!onlyH) FN[idx](t);
+  $("#hl").style.display = track === "A" || track === "B" ? "none" : "block";
+  headline(t);
+};
+window.FILM = { FPS, DURATION, CUTS, W, H };
+window.init = async function () { await document.fonts.load('800 100px "Public Sans"'); await document.fonts.ready; build(); window.seek(0); };
+</script>
+</body>
+</html>

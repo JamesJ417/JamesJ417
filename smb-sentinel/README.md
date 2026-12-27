@@ -5,7 +5,7 @@ Vertical films (1080 × 1920, 60 fps, 20 to 30 seconds) for local small business
 | Episode | Idea | Status |
 | --- | --- | --- |
 | 01 `ep01-one-job` | Start with one job | Made |
-| 02 | Reply to every review in two minutes | Planned |
+| 02 `ep02-every-review` | Answer every review | Made |
 | 03 | What never to paste into AI | Planned |
 | 04 | Ask your spreadsheet a question | Planned |
 | 05 | Your website can answer at midnight | Planned |
@@ -24,6 +24,8 @@ ffmpeg -i work/picture.mp4 -i work/audio/mix.wav -c:v copy -af volume=-0.9dB -c:
   -movflags +faststart -shortest out/smb-sentinel-ep01-start-with-one-job.mp4
 ```
 
+Episode 02 uses `--seconds 24 --cut 3.0:0.3:coarse:540:700 --cut 18.5:0.4:split:x:0.5 --cut 21.0:0.3:coarse:540:800`.
+
 Each episode folder holds `film.html` (scenes, words and timing) and `score.py` (its soundtrack).
 `render.js` and `compose.py` are shared. `work/` and `out/` are not committed.
 
@@ -31,6 +33,6 @@ Each episode folder holds `film.html` (scenes, words and timing) and `score.py` 
 
 - The SMB Sentinel shield, colours and the line "Plain help with AI for small business." are provisional designs made for
   these films, not an existing brand kit. Swap them in `film.html`.
-- The review, the reviewer "Dana M." and the reply in episode 01 are invented examples.
+- The reviews, reviewers, replies and the café owner "Rosa" in episodes 01 and 02 are invented examples.
 - Music and sound effects are original and synthesised in code. Typeface: Public Sans (SIL Open Font License 1.1).
 - Compositing functions: Cinetic Studio by Leonxlnx (MIT).
