@@ -59,7 +59,7 @@ if __name__ == "__main__":
     cuts = [c.split(":") for c in o.cut]
     enc = subprocess.Popen(
         ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", o.size, "-r", str(FPS), "-i", "-",
-         "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", str(o.crf),
+         "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-vf", "setsar=1", "-c:v", "libx264", "-preset", "slow", "-crf", str(o.crf),
          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-movflags", "+faststart", o.out],
         stdin=subprocess.PIPE)
     for f in range(round(o.seconds * FPS)):
