@@ -1,34 +1,39 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Would You Eat Here? post set 1</title><style>
+/* One template for every post. Only the words and the graphic change; nothing moves. */
 @font-face{font-family:"Public Sans";src:url("../film/assets/PublicSans.woff2") format("woff2");font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}body{background:#888;font-family:"Public Sans";-webkit-font-smoothing:antialiased}
-.p{position:relative;width:1080px;height:1350px;overflow:hidden;padding:84px 80px;background:#f6f8fb;color:#16243a;margin-bottom:20px}
-.navy{background:#14335c;color:#fff}.sun{background:#f4b63f}.org{background:#ad3f13;color:#fff}
-.k{font-size:34px;font-weight:700;letter-spacing:-.005em;opacity:.82}
-.big{font-weight:850;letter-spacing:-.05em;line-height:.88}
-.h{font-weight:800;letter-spacing:-.035em;line-height:1.04;font-size:84px}
-.s{font-size:42px;line-height:1.34;font-weight:500;letter-spacing:-.01em}
-.navy .y{color:#f4b63f}.o{color:#ce501d}
-.f{position:absolute;left:80px;right:80px;bottom:66px;display:flex;justify-content:space-between;align-items:flex-end}
-.f b{font-size:38px;font-weight:800;letter-spacing:-.02em}.f i{font-style:normal;font-size:25px;line-height:1.35;text-align:right;font-weight:500;opacity:.85}
-.bar{position:absolute;left:0;right:0;bottom:0;height:20px;display:flex}.bar u{flex:1}
-.dots{display:grid;gap:22px}.dots u{aspect-ratio:1;border-radius:50%;border:5px solid currentColor;opacity:.5;position:relative}
-.dots u::after{content:"";position:absolute;inset:22%;border-radius:50%;border:4px solid currentColor}
-.dots u.on{opacity:1;background:#f4b63f;border-color:#f4b63f}.dots u.on::after{border-color:#14335c}
-.opt{border:4px solid #16243a;border-radius:26px;padding:28px 36px;font-size:44px;font-weight:750;letter-spacing:-.02em;background:#fff;display:flex;align-items:center;gap:26px;margin-top:22px}
-.opt em{width:36px;height:36px;border-radius:9px;flex:none}.opt span{font-size:32px;font-weight:500;color:#45536a;margin-left:auto;letter-spacing:0}
-.day{flex:1;text-align:center;font-size:32px;font-weight:700}.day u{display:block;border-radius:12px 12px 0 0;background:#2c5184;margin-bottom:16px}.day.t{color:#f4b63f}.day.t u{background:#f4b63f}
+.p{position:relative;width:1080px;height:1350px;overflow:hidden;background:#14335c;color:#fff;margin-bottom:20px}
+.p>*{position:absolute;left:80px;right:80px}
+.logo{top:76px;height:76px}.logo svg{height:76px;width:auto;display:block}
+.big{top:236px;font-size:216px;line-height:216px;font-weight:850;letter-spacing:-.05em;white-space:nowrap;color:#f4b63f;margin-left:-10px}
+.say{top:500px;font-size:58px;line-height:1.2;font-weight:750;letter-spacing:-.025em}
+.say small{display:block;font-size:38px;line-height:1.35;font-weight:500;letter-spacing:-.005em;color:#c3d0e2;margin-top:22px}
+.g{bottom:206px;height:290px;display:flex;align-items:flex-end}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:20px 20px;width:100%}.dots.w5{grid-template-columns:repeat(5,1fr);width:652px}
+.dots u{aspect-ratio:1;border-radius:50%;border:5px solid #7f97b8;position:relative}
+.dots u::after{content:"";position:absolute;inset:22%;border-radius:50%;border:4px solid #7f97b8}
+.dots u.on{background:#f4b63f;border-color:#f4b63f}.dots u.on::after{border-color:#14335c}
+.bars{display:flex;gap:18px;width:100%;align-items:flex-end}.bars div{flex:1;text-align:center;font-size:30px;font-weight:700;color:#c3d0e2}
+.bars u{display:block;border-radius:12px 12px 0 0;background:#3a5f92;margin-bottom:12px}.bars .t{color:#f4b63f}.bars .t u{background:#f4b63f}
+.row{display:flex;gap:20px;width:100%}.row div{flex:1;height:134px;border-radius:26px;border:5px solid #7f97b8;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:750;letter-spacing:-.02em;white-space:nowrap}
+.row .t{background:#f4b63f;border-color:#f4b63f;color:#14335c}
+.find{width:100%;height:134px;border-radius:67px;background:#fff;display:flex;align-items:center;padding:0 46px;color:#5a677c;font-size:42px}
+.f{bottom:62px;display:flex;justify-content:space-between;align-items:flex-end;border-top:3px solid #2f5080;padding-top:30px}
+.f b{font-size:38px;font-weight:800;letter-spacing:-.02em}.f i{font-style:normal;font-size:24px;line-height:1.35;text-align:right;font-weight:500;color:#c3d0e2}
+.p>.bar{left:0;right:0;bottom:0;height:20px;display:flex}.bar u{flex:1}
 </style></head><body><script>
 const COL=["#2d4a9e","#5a8f29","#4aa8ff","#8f3b2e","#8b5cf6","#f0a020","#0083a8","#f48fb1"];
-const foot=(src=1)=>`<div class="f"><b>wouldyoueathere.com</b><i>${src?"Florida state inspection records,<br>as of December 28, 2026. Rounded.":"Every county in Florida<br>and South Carolina"}</i></div><div class="bar">${COL.map(c=>`<u style="background:${c}"></u>`).join("")}</div>`;
-const dots=(n,on,cols,w)=>`<div class="dots" style="grid-template-columns:repeat(${cols},1fr);width:${w}px">${Array.from({length:n},(_,i)=>`<u class="${i<on?"on":""}"></u>`).join("")}</div>`;
+const dots=(n,c="")=>`<div class="dots ${c}">${Array.from({length:n},(_,i)=>`<u class="${i?"":"on"}"></u>`).join("")}</div>`;
+const row=(a,t)=>`<div class="row">${a.map((x,i)=>`<div class="${i===t?"t":""}">${x}</div>`).join("")}</div>`;
 const DAYS=[["Mon",86],["Tue",100],["Wed",98],["Thu",93],["Fri",78],["Sat",3],["Sun",1]];   // share of the busiest day, from the site's chart
+const FL="Florida state inspection records,<br>as of December 28, 2026. Rounded.",ALL="Every county in Florida<br>and South Carolina";
 const P=[
-["7-perfect-is-rare","navy",`<div class="k">How often does a restaurant inspection find nothing?</div><div class="big y" style="font-size:300px;margin:66px 0 56px -14px">1 in 14</div>${dots(14,1,7,920)}<div class="h" style="font-size:64px;margin-top:62px">A few notes on a report is normal. The average is about 6.</div>`],
-["1-tuesday","navy",`<div class="k">When do inspectors show up?</div><div class="big y" style="font-size:236px;margin:62px 0 34px -12px">Tuesday</div><div class="s">It’s the busiest day of the week. Only about 1 in 150 visits is on a weekend.</div><div style="position:absolute;left:80px;right:80px;bottom:196px;display:flex;align-items:flex-end;gap:18px">${DAYS.map(([d,h],i)=>`<div class="day ${i==1?"t":""}"><u style="height:${Math.max(8,h*4.3)}px"></u>${d}</div>`).join("")}</div>`],
-["5-cheese","sun",`<div class="k">The food inspectors most often find too warm</div><div class="big" style="font-size:272px;margin:150px 0 84px -14px">Cheese</div><div class="h" style="font-size:70px">Then chicken.<br>Then beef.</div><div class="s" style="margin-top:46px;max-width:820px">Cold food has to stay at 41°F or colder.</div>`],
-["2-how-serious","",`<div class="k o" style="opacity:1">You’re the inspector</div><div class="h" style="margin:44px 0 40px;font-size:100px">Raw chicken stored above ready-to-eat salad.</div><div class="s" style="margin-bottom:34px">How serious is it?</div><div class="opt"><em style="background:#c8452c"></em>High priority</div><div class="opt"><em style="background:#d9960a"></em>Intermediate</div><div class="opt"><em style="background:#3b7fc9"></em>Basic</div>`,0],
-["3-ice-machine","org",`<div class="k">Yes, ice counts as food</div><div class="big" style="font-size:300px;margin:66px 0 62px -14px">1 in 10</div><div class="h" style="font-size:80px">routine Florida restaurant inspections found a <span style="white-space:nowrap">mold-like</span> <span style="white-space:nowrap">build-up</span> inside the ice machine.</div><div class="s" style="margin-top:46px">It has to be kept as clean as anything else you’d eat from.</div>`],
-["6-fixed-on-the-spot","",`<div class="k o" style="opacity:1">Good news that rarely makes the news</div><div class="big" style="font-size:312px;margin:66px 0 60px -14px;color:#1f7a4d">1 in 4</div><div class="h" style="font-size:80px">problems in restaurants were fixed before the inspector left.</div><div class="s" style="margin-top:46px">Look for “Fixed on the spot” on a place’s page.</div>`],
-["4-your-usual-spot","navy",`<div class="k">Think of the last place you ate</div><div class="big" style="font-size:184px;margin:70px 0 66px -8px;line-height:.96;white-space:nowrap">Would you<br><span style="color:#ff9d73">eat here?</span></div><div style="background:#fff;border-radius:70px;height:136px;display:flex;align-items:center;padding:0 48px;color:#5a677c;font-size:44px"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#16243a" stroke-width="2.4" stroke-linecap="round" style="margin-right:28px"><circle cx="10.500" cy="10.500" r="7"/><path d="M16 16l5 5"/></svg>Restaurant name or street</div><div class="h" style="font-size:64px;margin-top:70px">Look up 103,000+ places.<br>See what the inspection means.</div>`,0]];
-document.body.insertAdjacentHTML("beforeend",P.map(([id,c,h,s])=>`<section class="p ${c}" id="p${id}">${h}${foot(s!==0)}</section>`).join(""));
+["1-tuesday","Tuesday","is the busiest day for restaurant inspectors.","Only about 1 in 150 visits is on a weekend.",`<div class="bars">${DAYS.map(([d,h],i)=>`<div class="${i==1?"t":""}"><u style="height:${Math.max(7,h*2.38)}px"></u>${d}</div>`).join("")}</div>`,FL],
+["2-how-serious","Quiz time","Raw chicken is stored above <span style=\"white-space:nowrap\">ready-to-eat</span> salad.","You’re the inspector. How serious is it?",row(["High priority","Intermediate","Basic"],-1),ALL],
+["3-ice-machine","1 in 10","routine restaurant inspections found a mold-like build&#8209;up in the ice machine.","Ice counts as food, too.",dots(10,"w5"),FL],
+["4-your-usual-spot","Your spot","Think of the last place you ate. Would you eat there again?","Look up 103,000+ places and see what the inspection means.",`<div class="find"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#14335c" stroke-width="2.4" stroke-linecap="round" style="margin-right:26px"><circle cx="10.500" cy="10.500" r="7"/><path d="M16 16l5 5"/></svg>Restaurant name or street</div>`,ALL],
+["5-cheese","Cheese","is the food inspectors most often find too warm.","Cold food has to stay at 41°F or colder.",row(["1. Cheese","2. Chicken","3. Beef"],0),FL],
+["6-fixed-on-the-spot","1 in 4","problems in restaurants were fixed before the inspector left.","Look for “Fixed on the spot” on a place’s page.",dots(4),FL],
+["7-perfect-is-rare","1 in 14","routine restaurant inspections found nothing at all.","A few notes is normal. The average is about 6.",dots(14),FL]];
+document.body.insertAdjacentHTML("beforeend",P.map(([id,b,s,m,g,src])=>`<section class="p" id="p${id}"><div class="logo"></div><div class="big">${b}</div><div class="say">${s}<small>${m}</small></div><div class="g">${g}</div><div class="f"><b>wouldyoueathere.com</b><i>${src}</i></div><div class="bar">${COL.map(c=>`<u style="background:${c}"></u>`).join("")}</div></section>`).join(""));
 </script></body></html>
