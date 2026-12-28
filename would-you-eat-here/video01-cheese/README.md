@@ -12,6 +12,8 @@ Times below are for the jazz version. The others follow their own song's beat.
 | 8 to 10 s | Parmesan again | Cheese. Cold food has to stay at 41°F or colder. |
 | 10 to 13 s | End card | What did they find at your spot? wouldyoueathere.com |
 
+The question stays pinned at the top from the first frame until the end card (0 to 10 s). Only the line under it changes.
+
 **Stat:** "Cheese topped the list of foods inspectors found too warm. Next came chicken and beef. Cold food has to stay at 41°F or
 colder." From "Did you know?" on the wouldyoueathere.com home page, December 28, 2026. Florida records only.
 
