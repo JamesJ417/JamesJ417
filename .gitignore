@@ -5,3 +5,6 @@ film/out/
 smb-sentinel/out/
 smb-sentinel/work/
 __pycache__/
+
+# draft renders; finished sets are committed
+would-you-eat-here/posts/
