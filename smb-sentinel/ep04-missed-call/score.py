@@ -68,13 +68,13 @@ def effects():
     s = v.Bus()
     for k in range(4):
         s.add(k * 2 * BEAT, ring(), .3 if k else .36, pan=-.12)
-        s.add(k * 2 * BEAT + .55, v.tick(1800, .008), .12, pan=.2)      # one fewer ring left
-    s.add(.35, v.swish(1.3, 1800, 500), .1)
+    s.add(4 * BEAT - .06, v.swish(.3, 1800, 500), .1)                   # out to the street
     s.add(8 * BEAT, v.thud(75), .4); s.add(8 * BEAT + .05, v.pluck(57, .8, .4), .18); s.add(8 * BEAT + .24, v.pluck(53, .9, .4), .18)
     s.add(10 * BEAT - .02, v.swish(.45, 500, 3400), .24)
-    g = 11.5 * BEAT
+    g = 12.7 * BEAT
+    s.add(11.9 * BEAT, v.swish(.4, 600, 2200), .1)                      # the list slides up
     s.add(g, v.swish(.42, 2400, 900), .14, pan=-.4); s.add(g + .42, v.thud(130), .2, pan=-.3)
-    s.add(g + .42, ring(.4), .1, pan=-.4); s.add(g + .96, ring(.4), .1, pan=-.4)                 # someone else's phone
+    s.add(g + .42, ring(.26), .1, pan=-.4)                 # someone else's phone
     s.add(14 * BEAT, v.thud(110), .3); s.add(14 * BEAT, v.pluck(62, .6), .2); s.add(14 * BEAT + .1, v.pluck(65, .6), .16)
     s.add(17 * BEAT - .02, v.swish(.5, 4200, 500), .28)                 # rewound
     for b in (17.5, 19):
@@ -87,7 +87,8 @@ def effects():
     s.add(32 * BEAT - .02, v.swish(.5, 500, 4200), .28); s.add(32 * BEAT + .1, v.rise(.3, 65, 77), .08)     # the shutter opens
     for k in range(3):
         s.add(32 * BEAT + .35 + k * BEAT * .75, v.tick(2100, .01), .2, pan=-.3)
-    s.add(36 * BEAT, v.tick(2600, .005), .34); s.add(36 * BEAT, v.thud(150), .24); s.add(36 * BEAT + .06, ring(.35), .12, pan=.3)
+    s.add(35 * BEAT, v.tick(2600, .005), .34); s.add(35 * BEAT, v.thud(150), .24); s.add(35 * BEAT + .06, ring(.35), .12, pan=.3)
+    s.add(35.25 * BEAT, v.swish(.5, 700, 3000), .12)
     n = int(v.SR * .3)
     crunch = np.repeat(v.noise(.3)[::40], 40)[:n] * np.sin(np.pi * np.linspace(0, 1, n))
     s.add(38 * BEAT - .02, v.band(crunch, 500, 5000), .12)

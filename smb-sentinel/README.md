@@ -49,3 +49,10 @@ Each episode folder holds `film.html` (scenes, words and timing) and `score.py` 
 - Music and sound effects are original and synthesised in code. Typefaces: Newsreader and
   Hanken Grotesk (both SIL Open Font License 1.1).
 - Compositing functions: Cinetic Studio by Leonxlnx (MIT).
+
+## Episode 04 photographs
+
+`ep04-missed-call/photos/` holds AI-generated stills (made with Higgsfield), prepared by `photos.py`. The people are
+not real customers or staff, and those shots carry an "Illustration" label. `photos()` in `film.html` gives each shot
+its own slot, so a video clip can replace the still. Cuts: `5.333333:0.4:split:x:0.5`, `9.066667:0.4:bands:y:7:1`,
+`17.066667:0.4:split:y:0.5`, `20.266667:0.3:coarse:540:800`.

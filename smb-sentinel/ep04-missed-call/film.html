@@ -40,36 +40,26 @@ body { font-family: "Hanken", sans-serif; color: var(--fg); -webkit-font-smoothi
 #line { left: 0; right: 0; top: 1010px; text-align: center; font-family: "Newsreader"; font-weight: 420; font-size: 62px; letter-spacing: -.02em; line-height: 1.16; }
 #url { left: 290px; top: 1218px; width: 500px; height: 116px; border-radius: 58px; background: var(--navy); color: var(--fg); font-size: 46px; font-weight: 600; line-height: 112px; padding-left: 50px; }
 #url::after { content: ""; position: absolute; right: 48px; top: 49px; width: 18px; height: 18px; border-radius: 50%; background: var(--amber); }
+.ph { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; will-change: transform; }
+.shade { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.clear .ill { color: #f4f0e5; text-shadow: 0 0 10px rgba(0,0,0,.9), 0 1px 4px rgba(0,0,0,.9); }
+.scene.clear { background: none; box-shadow: none !important; }
+#hook { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-family: "Newsreader"; font-weight: 460; font-size: 158px; line-height: 164px; letter-spacing: -.03em; white-space: nowrap; color: #f4f0e5; }
+#hook span { color: var(--amber); }
+.row { box-shadow: 0 18px 50px rgba(5,10,20,.45); }
 </style>
 </head>
 <body>
 <div id="stage">
-  <div class="scene night" id="s1">
-    <div class="fill" id="world">
-      <svg class="fill" viewBox="0 0 1080 1920" fill="none">
-        <g id="moon"></g>
-        <rect x="110" y="640" width="860" height="860" rx="18" fill="#162a4a" stroke="#2a3d5e" stroke-width="4"/>
-        <text id="sign" x="540" y="722" text-anchor="middle" font-family="Newsreader" font-size="58" fill="#f4f0e5">Your Business</text>
-        <g id="awn"></g>
-        <rect id="glass" x="165" y="905" width="480" height="430" rx="10" fill="#0a1628" stroke="#62769a" stroke-width="4"/>
-        <rect x="700" y="905" width="215" height="593" rx="10" fill="#0a1628" stroke="#62769a" stroke-width="4"/>
-        <circle cx="730" cy="1225" r="9" fill="#62769a"/>
-        <path d="M807 952 L745 1010 M807 952 L869 1010" stroke="#8d9bb0" stroke-width="3"/>
-        <rect x="722" y="1010" width="171" height="78" rx="12" fill="#f4f0e5"/>
-        <text x="807.500" y="1063" text-anchor="middle" font-family="Hanken" font-weight="750" font-size="39" fill="#0d1b31">CLOSED</text>
-        <path d="M60 1500 H1020" stroke="#62769a" stroke-width="4"/>
-        <path d="M165 1262 H645" stroke="#62769a" stroke-width="4"/>
-        <g id="rings"></g>
-        <g id="hand"><path d="M296 1100 C296 1054 340 1046 405 1046 C470 1046 514 1054 514 1100 V1122 Q514 1132 504 1132 H466 Q456 1132 456 1122 V1106 H354 V1122 Q354 1132 344 1132 H306 Q296 1132 296 1122 Z" fill="#f4f0e5"/></g>
-        <path d="M352 1140 H458 L500 1226 Q508 1260 480 1260 H330 Q302 1260 310 1226 Z" fill="#f4f0e5"/>
-        <circle cx="405" cy="1198" r="40" fill="#0d1b31"/>
-        <circle id="light" cx="405" cy="1198" r="22" fill="#f2a541"/>
-      </svg>
-    </div>
-    <div class="fill" id="count"></div>
-    <div class="pill" id="mpill" style="left:405px;top:938px">Missed call</div>
+  <div class="fill" id="photos">
+    <img class="ph" id="phOff" src="photos/phone-off.jpg"><img class="ph" id="phOn" src="photos/phone-on.jpg">
+    <img class="ph" id="shOff" src="photos/shop-off.jpg"><img class="ph" id="shOn" src="photos/shop-on.jpg">
+    <img class="ph" id="ca" src="photos/caller.jpg"><img class="ph" id="caS" src="photos/caller-soft.jpg">
+    <img class="ph" id="mo" src="photos/morning.jpg"><img class="ph" id="moS" src="photos/morning-soft.jpg">
+    <div class="shade" id="shade"></div>
   </div>
-  <div class="scene night" id="s2">
+  <div class="scene night clear" id="s1"></div>
+  <div class="scene night clear" id="s2">
     <div class="tag"><span>Ending 1</span></div>
     <div class="row" id="r1" style="top:560px"><u></u><b>Your Business</b><i>No answer</i></div>
     <div class="row" id="r2" style="top:830px"><u></u><b>Another business</b><i id="r2t"></i></div>
@@ -77,7 +67,7 @@ body { font-family: "Hanken", sans-serif; color: var(--fg); -webkit-font-smoothi
     <svg class="fill" id="rings2" viewBox="0 0 1080 1920" fill="none"></svg><div id="dot"></div>
     <div class="ill">Illustration</div>
   </div>
-  <div class="scene night" id="s3">
+  <div class="scene night clear" id="s3">
     <div class="tag"><span style="border-color:var(--amber);color:var(--amber)">Ending 2</span></div>
     <div class="abs" id="thread"></div><div class="abs" id="thead">Your Business</div>
     <div class="abs" id="missed">Missed call · 8:47 PM</div>
@@ -86,7 +76,7 @@ body { font-family: "Hanken", sans-serif; color: var(--fg); -webkit-font-smoothi
     <div class="bub" id="b2"><div>My water heater is<br>leaking.</div></div>
     <div class="ill">Illustration</div>
   </div>
-  <div class="scene day" id="s4">
+  <div class="scene day clear" id="s4">
     <div class="abs" id="job"></div>
     <div class="fill" id="jrs"></div>
     <svg class="fill" id="rings4" viewBox="0 0 1080 1920" fill="none"></svg>
@@ -99,6 +89,7 @@ body { font-family: "Hanken", sans-serif; color: var(--fg); -webkit-font-smoothi
     <div class="abs" id="line">Missed-call text-back,<br>set up around your hours.</div>
     <div class="abs" id="url">smbsentinel.co</div>
   </div>
+  <div id="hook">8:47 PM.<br><span>You’re closed.</span></div>
   <div id="hl"></div>
 </div>
 <script src="../cover.js"></script>
@@ -113,7 +104,6 @@ const CUTS = [
   { t: 38 * B, dur: 0.3, fx: "coarse" },
 ];
 const HEADLINES = [
-  [-1, 4 * B, "8:47 PM. You’re closed."],
   [4 * B + .1, 8 * B, "The phone rings anyway."],
   [8 * B + .08, 10 * B, "Nobody picks up."],
   [10 * B + .3, 14 * B, "They try someone else."],
@@ -147,44 +137,54 @@ function ripple(svg, t, starts, x, y, r0, r1, col) {
 }
 
 function build() {
-  let m = "";
-  for (let k = 0; k < 26; k++) { const a = 2.2 + k * .176; m += `<circle cx="${(860 + 62 * Math.cos(a)).toFixed(1)}" cy="${(520 + 62 * Math.sin(a)).toFixed(1)}" r="4.500" fill="#b8c2d1"/>`; }
-  for (const [x, y] of [[150, 470], [260, 560], [420, 480], [640, 560], [700, 455], [985, 600]]) m += `<circle cx="${x}" cy="${y}" r="4" fill="#62769a"/>`;
-  $("#moon").innerHTML = m;
-  let a = "";
-  for (let k = 0; k < 10; k++) { const x = 90 + k * 90; a += `<path d="M${x} 765 H${x + 90} V842 A45 34 0 0 1 ${x} 842 Z" fill="${k % 2 ? "#62769a" : "#f4f0e5"}"/>`; }
-  $("#awn").innerHTML = a;
-  $("#count").innerHTML = `<div class="abs" style="left:0;width:560px;top:1536px;text-align:right;font-size:36px;font-weight:500;color:#b8c2d1">Rings left</div>` + [0, 1, 2, 3].map((k) => `<i class="abs cd" style="left:${600 + k * 50}px;top:1544px;width:30px;height:30px;border-radius:50%;border:3px solid #f2a541"></i>`).join("");
   $("#jrs").innerHTML = [["Missed call", "Last night, 8:47 PM"], ["Text back", "Sent"], ["They need", "Water heater is leaking"]].map(([x, y], k) => `<div class="abs jr" style="left:150px;right:150px;top:${572 + k * 178}px"><small>${x}</small><p>${y}</p></div>`).join("");
-  R.cd = $$(".cd"); R.jr = $$(".jr");
+  R.jr = $$(".jr");
   R.hl = HEADLINES.map(([a, b, html, day]) => { const d = document.createElement("div"); d.className = "h"; d.innerHTML = html; d.style.color = day ? "#14181f" : "#f4f0e5"; $("#hl").appendChild(d); return { el: d, a, b }; });
   R.scenes = ["#s1", "#s2", "#s3", "#s4", "#s5"].map($);
 }
 
-function scene1(t) {
-  const z = lerp(2.15, 1, eio(p(t, .35, 1.75))), end = 8 * B;
-  $("#world").style.transform = `scale(${z.toFixed(4)})`;
-  ripple($("#rings"), t, RINGS.map((r) => r - .08), 405, 1198, 60, 430, "#f4f0e5");
-  let sh = 0; for (const r of RINGS) { const u = t - r; if (u >= 0 && u < .62) sh = Math.sin(u * 95) * Math.sin(Math.PI * u / .62); }
-  $("#hand").setAttribute("transform", `translate(0 ${(-Math.abs(sh) * 13).toFixed(2)}) rotate(${(sh * 6).toFixed(2)} 405 1090)`);
-  const off = eo3(p(t, end, end + .12));
-  $("#light").setAttribute("fill", mix("#f2a541", "#2a3d5e", off)); $("#light").setAttribute("r", (22 + 7 * Math.abs(sh)).toFixed(2));
-  $("#glass").setAttribute("fill", mix(mix("#0a1628", "#4a3a26", Math.abs(sh) * .8), "#0a1628", off));
-  R.cd.forEach((e, k) => { const left = 1 - eo3(p(t, RINGS[3 - k] + .5, RINGS[3 - k] + .68)); css(e, { background: `rgba(242,165,65,${left})`, borderColor: mix("#62769a", "#f2a541", left) }); });
-  $("#count").style.opacity = eo3(p(t, 1.4, 1.75));
-  $("#sign").setAttribute("opacity", eo3(p(t, 1.35, 1.7)).toFixed(3));   // held back until it clears the headline
-  const m = p(t, end + .02, end + .28);
-  css($("#mpill"), { opacity: cl(m * 5), transform: `translateX(-50%) scale(${lerp(.5, 1, back(m))})` });
+// Photographs. Each slot takes a still with a camera move now, or a clip later.
+const DARK = "linear-gradient(rgba(8,16,30,.78) 0, rgba(8,16,30,.62) 400px, rgba(8,16,30,0) 860px)";
+const glow = (t) => { let g = 0; for (const r of RINGS) { const u = t - r; if (u >= 0) g = Math.max(g, (r === 0 ? 1 : p(u, 0, .05)) * (1 - eio(p(u, .5, .85))) * (.86 + .14 * Math.cos(u * 42))); } return g; };
+function put(id, o, z, ox, oy, t) {                 // zoom about a point, with a breath of hand-held drift
+  const dx = 2.6 * Math.sin(t * 1.1) + 1.4 * Math.sin(t * 2.3 + 1), dy = 2.2 * Math.sin(t * .9 + 2) + 1.2 * Math.sin(t * 1.9);
+  css($(id), { display: o > 0 ? "block" : "none", opacity: o, transformOrigin: `${ox}px ${oy}px`, transform: `translate(${dx.toFixed(3)}px, ${dy.toFixed(3)}px) scale(${z.toFixed(5)})` });
+}
+function photos(t, idx) {
+  $$(".ph").forEach((e) => { e.style.display = "none"; });
+  let shade = DARK, so = 1;
+  if (idx === 0) {
+    const g = glow(t);
+    if (t >= 4 * B && t < 8 * B) { const z = lerp(1.05, 1.3, p(t, 4 * B, 8 * B)); put("#shOff", 1, z, 430, 1190, t); put("#shOn", g, z, 430, 1190, t); }
+    else { const z = t < 4 * B ? lerp(1.18, 1.3, p(t, 0, 4 * B)) : lerp(1.36, 1.42, p(t, 8 * B, 10.75 * B)); put("#phOff", 1, z, 590, 1290, t); put("#phOn", g, z, 590, 1290, t); }
+  } else if (idx === 1) {
+    const z = lerp(1.04, 1.16, p(t, 10 * B, 17.75 * B)), d = eio(p(t, 11.9 * B, 12.5 * B));
+    put("#ca", 1, z, 500, 760, t); put("#caS", d, z, 500, 760, t);
+    shade = `linear-gradient(rgba(8,16,30,${.5 * d}), rgba(8,16,30,${.5 * d})), ${DARK}`;
+  } else if (idx === 2) {
+    put("#caS", 1, lerp(1.16, 1.08, p(t, 17 * B, 32.75 * B)), 500, 760, t);
+    shade = "linear-gradient(rgba(10,20,38,.74), rgba(10,20,38,.74))";
+  } else if (idx === 3) {
+    const d = eio(p(t, 35.25 * B, 36 * B)), z = lerp(1.04, 1.14, p(t, 32 * B, 38.6 * B));
+    put("#mo", 1, z, 560, 900, t); put("#moS", 1 - d, z, 560, 900, t);
+    shade = `linear-gradient(rgba(246,243,234,.93) 0, rgba(246,243,234,.84) 420px, rgba(246,243,234,${.5 * (1 - d)}) 760px, rgba(246,243,234,${.5 * (1 - d)}) 1920px)`;
+  } else so = 0;
+  css($("#shade"), { background: shade, opacity: so });
 }
 
+function scene1() {}                                // photographs only
+
 function scene2(t) {
-  const go = 11.5 * B, ans = 14 * B;
+  const go = 12.7 * B, ans = 14 * B;
+  const [i1, i2, i3] = [0, 1, 2].map((k) => eo3(p(t, (11.9 + k * .16) * B, (12.5 + k * .16) * B)));   // the list slides up over the caller
   const m = eio(p(t, go, go + .42)), x = 190 + 110 * Math.sin(Math.PI * m) * -1, y = lerp(673, 943, m);
   const got = eo3(p(t, ans, ans + .22));
   css($("#dot"), { left: x + "px", top: y + "px", transform: `scale(${1 + .3 * Math.sin(Math.PI * p(t, ans, ans + .3))})`, background: mix("#f2a541", "#0d1b31", got) });
-  ripple($("#rings2"), t, [go + .42, go + .96], 190, 943, 34, 98, "#f4f0e5");
-  css($("#r1"), { opacity: lerp(1, .4, m) });
-  css($("#r2"), { background: mix("#162a4a", "#f2a541", got), color: mix("#f4f0e5", "#0d1b31", got), borderColor: mix(mix("#2a3d5e", "#f2a541", m), "#f2a541", got), transform: `scale(${1 + .035 * Math.sin(Math.PI * p(t, ans, ans + .34))})` });
+  ripple($("#rings2"), t, [go + .42], 190, 943, 34, 98, "#f4f0e5");
+  css($("#r1"), { opacity: lerp(1, .45, m) * i1, transform: `translateY(${(1 - i1) * 90}px)` });
+  css($("#r3"), { opacity: .6 * i3, transform: `translateY(${(1 - i3) * 90}px)` });
+  $("#dot").style.opacity = i1;
+  css($("#r2"), { background: mix("#162a4a", "#f2a541", got), color: mix("#f4f0e5", "#0d1b31", got), borderColor: mix(mix("#2a3d5e", "#f2a541", m), "#f2a541", got), opacity: i2, transform: `translateY(${(1 - i2) * 90}px) scale(${1 + .035 * Math.sin(Math.PI * p(t, ans, ans + .34))})` });
   const s = $("#r2t"); s.textContent = t >= ans ? "Answered" : t >= go + .42 ? "Calling…" : "Next on the list"; s.style.color = mix("#b8c2d1", "#0d1b31", got);
   $("#r2 u").style.borderColor = mix("#62769a", "#0d1b31", got);
 }
@@ -209,12 +209,13 @@ function scene3(t) {
 }
 
 function scene4(t) {
-  const Z = 32 * B, P = 36 * B;
+  const Z = 32 * B, P = 35 * B, away = eio(p(t, 35.25 * B, 36 * B));   // then the card clears and we see the call
+  ["#job", "#jrs", "#btn", "#bdot"].forEach((q) => { $(q).style.opacity = 1 - away; });
   R.jr.forEach((e, k) => { const a = eo3(p(t, Z + .35 + k * B * .75, Z + .65 + k * B * .75)); css(e, { opacity: a, transform: `translateY(${(1 - a) * 26}px)` }); });
   const pr = Math.sin(Math.PI * p(t, P - .08, P + .22)), on = t >= P + .06;
   css($("#btn"), { transform: `scale(${1 - .035 * pr})` }); $("#btn").textContent = on ? "Calling…" : "Call back";
   $("#bdot").style.transform = `scale(${1 + .4 * pr})`;
-  ripple($("#rings4"), t, [P + .06, P + .06 + B], 864, 1200, 30, 250, "#0d1b31");
+  ripple($("#rings4"), t, [P + .06], 864, 1200, 30, 250, "#0d1b31");
 }
 
 function scene5(t) {
@@ -240,13 +241,16 @@ window.seek = function (t, track = "full") {
   for (const c of CUTS) if (t >= (track === "B" ? c.t : c.t + c.dur)) idx++;
   const onlyH = track === "H";
   R.scenes.forEach((s, k) => { s.style.display = !onlyH && k === idx ? "block" : "none"; });
-  if (!onlyH) FN[idx](t);
+  $("#photos").style.display = onlyH ? "none" : "block";
+  if (!onlyH) { photos(t, idx); FN[idx](t); }
   $("#hl").style.display = track === "A" || track === "B" ? "none" : "block";
   headline(t);
 };
-window.installCover({ start: 0, end: 4 * B, hl: 4 * B, hook: ["8:47 PM.", "You’re closed."], ground: "amber", shot: [0.8, 246, (t) => 108 * (1 - eio(p(t, .35, 1.75)))], fit: 0.98 });
+window.installCover({ start: 0, end: -1, hl: -1, hook: ["", ""], shot: [1, 0], fit: 0.98 });   // feed-safe framing only
+{ const inner = window.seek; window.seek = (t, track = "full") => { inner(t, track); const o = ei3(p(t, 4 * B - .16, 4 * B));
+  css($("#hook"), { display: t < 4 * B && track !== "A" && track !== "B" ? "block" : "none", opacity: 1 - o, transform: `translateY(${-24 * o}px)` }); }; }
 window.FILM = { FPS, DURATION, CUTS, W, H };
-window.init = async function () { await Promise.all([document.fonts.load('600 40px "Hanken"'), document.fonts.load('420 80px "Newsreader"'), $("#logo").decode()]); await document.fonts.ready; build(); window.seek(0); };
+window.init = async function () { await Promise.all([document.fonts.load('600 40px "Hanken"'), document.fonts.load('420 80px "Newsreader"'), ...[...document.images].map((i) => i.decode())]); await document.fonts.ready; build(); window.seek(0); };
 </script>
 </body>
 </html>
