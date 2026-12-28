@@ -20,7 +20,7 @@ pizza, 44001 pepperoni pizza. The clips are not committed. Download them from mi
 
 **Music:** real recordings from Mixkit, each listed there under the "Mixkit Stock Music Free License". Not committed; save as `<number>.mp3`.
 
-- jazz: 808 "I'm Hungry!" by Michael Ramir C.
+- jazz (the chosen version): 808 "I'm Hungry!" by Michael Ramir C.
 - funk: 983 "Cherry on Top" by Michael Ramir C.
 - hiphop: 101 "Smooth Grooves" by Ahjay Stelino
 
