@@ -26,8 +26,9 @@ body{font-family:"Public Sans";color:#fff;-webkit-font-smoothing:antialiased}
 const COL=["#2d4a9e","#5a8f29","#4aa8ff","#8f3b2e","#8b5cf6","#f0a020","#0083a8","#f48fb1"];document.querySelector(".bar").innerHTML=COL.map(c=>`<u style="background:${c}"></u>`).join("");
 const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),p=(t,a,d)=>cl((t-a)/d),eo=x=>1-Math.pow(1-x,4),bk=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const pop=(e,t,a)=>{const u=p(t,a,.28);e.style.opacity=u>0?1:0;e.style.transform=`scale(${.55+.45*bk(u)})`},up=(e,t,a)=>{const u=eo(p(t,a,.3));e.style.opacity=cl(u*1.6);e.style.transform=`translateY(${(1-u)*46}px)`};
-const S={q:[0,2.5],g1:[2.5,4.5],g2:[4.5,6.5],e:[6.5,8],a:[8,10],end:[10,13]};
-window.seek=t=>{t+=1e-6;for(const k in S)$(k).style.display=t>=S[k][0]&&t<S[k][1]?"block":"none";$("shade").style.display=t<10?"block":"none";
- pop($("hint"),t,1);up($("g1").firstElementChild,t,2.5);pop($("n1"),t,3.5);up($("g2").firstElementChild,t,4.5);pop($("n2"),t,5.5);up($("e").firstElementChild,t,6.4);
- pop($("ch"),t,7.95);up($("as"),t,8.4);up($("lg"),t,9.95);up($("cta"),t,10.15);pop($("url"),t,10.75);up($("src"),t,11)};
+// T: start of question, chicken, beef, reveal, answer, end card, finish. B: one beat. Both come from the chosen song.
+window.setTimes=(T,B)=>{const S={q:[T[0],T[1]],g1:[T[1],T[2]],g2:[T[2],T[3]],e:[T[3],T[4]],a:[T[4],T[5]],end:[T[5],T[6]+1]};
+window.seek=t=>{t+=1e-6;for(const k in S)$(k).style.display=t>=S[k][0]&&t<S[k][1]?"block":"none";$("shade").style.display=t<T[5]?"block":"none";
+ pop($("hint"),t,2*B);up($("g1").firstElementChild,t,T[1]);pop($("n1"),t,T[1]+2*B);up($("g2").firstElementChild,t,T[2]);pop($("n2"),t,T[2]+2*B);up($("e").firstElementChild,t,T[3]-.1);
+ pop($("ch"),t,T[4]-.05);up($("as"),t,T[4]+.4);up($("lg"),t,T[5]-.05);up($("cta"),t,T[5]+.15);pop($("url"),t,T[5]+.75);up($("src"),t,T[5]+1)}};
 </script></body></html>

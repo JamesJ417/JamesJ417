@@ -1,20 +1,25 @@
-"""Build the cheese video: real clips + words + original score.  python3 build.py <clips-dir> <work-dir> <out.mp4>
+"""Build the cheese video: real clips + words + a real recorded song. No generated sound.
 
-13 s, 1080 x 1920, 24 fps (the clips' own rate), 120 beats per minute, every cut on a beat.
+    python3 build.py <version> <clips-dir> <music-dir> <work-dir> <out.mp4>
+
+1080 x 1920, 24 fps (the clips' own rate). Every cut lands on a beat of the chosen song.
 """
-import importlib.util, os, subprocess, sys
+import json, os, subprocess, sys
 import cv2, numpy as np
 from scipy.io import wavfile
-HERE = os.path.dirname(os.path.abspath(__file__)); clips, work, out = sys.argv[1:4]; os.makedirs(work, exist_ok=True)
-FPS, SEC, W, H = 24, 13.0, 1080, 1920
-# film start, film end, clip, clip start (s), crop centre x (0-1), zoom from, zoom to, lift
-SHOTS = [(0, 2.5, "12171", 0.0, .5, 1.0, 1.05, 1.0), (2.5, 4.5, "42475", 3.75, .41, 1.02, 1.09, 1.12), (4.5, 6.5, "44001", 1.2, .50, 1.02, 1.10, 1.22),
-         (6.5, 7.0, "12171", 2.0, .5, 1.22, 1.25, 1.0), (7.0, 7.5, "42475", 4.7, .41, 1.2, 1.23, 1.12), (7.5, 8.0, "44001", 5.0, .50, 1.2, 1.23, 1.22),
-         (8.0, 10.0, "12171", 8.0, .5, 1.18, 1.30, 1.03)]
+HERE = os.path.dirname(os.path.abspath(__file__)); version, clips, music, work, out = sys.argv[1:6]; os.makedirs(work, exist_ok=True)
+FPS, W, H = 24, 1080, 1920
+# Mixkit track, beats per minute, first beat (s), beats for: question, chicken, beef, three quick shots, answer, end card
+SONG, BPM, PHASE, BEATS = {"jazz": ("808", 120, .244, [5, 4, 4, 1, 1, 1, 4, 6]), "funk": ("983", 130, .453, [5, 4, 4, 1, 1, 1, 5, 7]),
+                           "hiphop": ("101", 100, .139, [4, 3, 3, 1, 1, 1, 3, 5])}[version]
+B = 60 / BPM; E = [round(sum(BEATS[:k]) * B * FPS) / FPS for k in range(9)]; SEC = E[8]
+CLIP = [("12171", 0.0, .5, 1.0, 1.05, 1.0), ("42475", 3.75, .41, 1.02, 1.09, 1.12), ("44001", 1.2, .50, 1.02, 1.10, 1.22), ("12171", 2.0, .5, 1.22, 1.25, 1.0),
+        ("42475", 4.7, .41, 1.2, 1.23, 1.12), ("44001", 5.0, .50, 1.2, 1.23, 1.22), ("12171", 8.0, .5, 1.18, 1.30, 1.03)]
+SHOTS = [(E[k], E[k + 1], *c) for k, c in enumerate(CLIP)]      # clip, start (s), crop centre, zoom from, zoom to, lift
 
 
 def picture():
-    if "--keep-words" not in sys.argv: subprocess.run(["node", os.path.join(HERE, "words.js"), os.path.join(work, "w"), str(FPS), str(SEC)], check=True)
+    subprocess.run(["node", os.path.join(HERE, "words.js"), os.path.join(work, "w"), str(FPS), str(SEC), json.dumps([E[0], E[1], E[2], E[3], E[6], E[7], E[8]]), str(B)], check=True)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-vf",
                             "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-colorspace", "bt709",
                             "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", os.path.join(work, "picture.mp4")], stdin=subprocess.PIPE)
@@ -39,32 +44,33 @@ def picture():
     enc.stdin.close(); assert enc.wait() == 0
 
 
+def beat_grid(x, sr):
+    """Low-end strength of every beat, to find the bar line and where the music lifts."""
+    from scipy.signal import butter, sosfilt
+    lo = sosfilt(butter(4, 150, "low", fs=sr, output="sos"), x) ** 2
+    n = int((len(x) / sr - PHASE) / B) - 1
+    at = lambda k: int((PHASE + k * B) * sr)
+    kick = np.array([lo[max(0, at(k) - 400):at(k) + 3000].mean() for k in range(n)])
+    loud = np.array([np.sqrt((x[at(k):at(k + 4)] ** 2).mean()) for k in range(n - 4)])
+    return kick, loud
+
+
 def sound():
-    sp = importlib.util.spec_from_file_location("voices", os.path.join(HERE, "..", "..", "film", "score.py")); v = importlib.util.module_from_spec(sp); sp.loader.exec_module(v)
-    v.DURATION = SEC; v.N = int(v.SR * SEC); B = .5; m, s = v.Bus(), v.Bus()
-    roots = [40, 40, 40, 40, 40, 45, 45, 45, 45, 47, 47, 47, 47, 47, 47, 47, 40, 40, 45, 47]
-    for b in range(20):
-        t, r = b * B, roots[b]
-        if 13 <= b < 16:                                                    # hold the breath before the answer
-            m.add(t, v.kick(), .4); m.add(t, v.tick(1500, .02), .16); m.add(t + B / 2, v.tick(1900, .02), .14); continue
-        m.add(t, v.bass(r, .3), .42); m.add(t + B * .75, v.bass(r + 12, .14), .2)
-        if b % 2: m.add(t, v.snap(), .3)
-        else: m.add(t, v.kick(), .55)
-        for k in range(2): m.add(t + (k + .5) * B / 2, v.shaker(.7), .08, pan=.3)
-        m.add(t + B / 2, v.pluck(r + 24 + [0, 3, 7, 10][b % 4] + (1 if b >= 16 and b % 4 == 1 else 0), .4), .17, pan=-.25)
-    for b, ch in ((20, [52, 64, 68, 71]), (22, [57, 64, 69, 73]), (23.5, [52, 64, 68, 76])):
-        for k, n in enumerate(ch): m.add(b * B + k * .02, v.pluck(n + 12, 1.3), .15, pan=(k - 1.5) / 3)
-        m.add(b * B, v.bass(ch[0] - 12, .6), .4); m.add(b * B, v.kick(), .4)
-    s.add(1.0, v.pluck(83, .3), .22); s.add(1.0, v.thud(180), .15)          # hint
-    for t in (2.5, 4.5): s.add(t - .1, v.swish(.25, 700, 3000), .2)
-    for t in (3.5, 5.5): s.add(t, v.pluck(55, .35, .4), .3); s.add(t + .13, v.pluck(51, .5, .4), .3)   # wrong
-    for k, t in enumerate((6.5, 7.0, 7.5)): s.add(t, v.thud(100 + 25 * k), .32); s.add(t, v.tick(2400, .01), .2)
-    s.add(7.4, v.rise(.6, 64, 76), .12); s.add(8, v.thud(80), .5)
-    for k, n in enumerate([76, 80, 83, 88]): s.add(8 + k * .05, v.bell(n, 1.6), .15, pan=(k - 1.5) / 3)
-    s.add(9.85, v.swish(.3, 900, 3400), .18); s.add(10.75, v.pluck(88, .4), .2)
-    x = v.master(m.b + s.b); x = x * .82 / np.abs(x).max()
-    x[-int(.25 * v.SR):] *= np.linspace(1, 0, int(.25 * v.SR)).reshape((-1,) + (1,) * (x.ndim - 1))
-    wavfile.write(os.path.join(work, "mix.wav"), v.SR, (x * 32767).astype(np.int16))
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(music, SONG + ".mp3"), "-ac", "2", "-ar", "48000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).reshape(-1, 2); kick, loud = beat_grid(x.mean(1), 48000)
+    first = max(range(4), key=lambda r: kick[r::4].mean())                 # which beat of four is the bar line
+    lead = sum(BEATS[:6]); best = None                                     # beats before the answer
+    for k in range(first, min(len(loud), 130), 4):
+        if k - lead < 0 or loud[k - lead] < .25 * loud.max(): continue
+        lift = 20 * np.log10(loud[k] / loud[k - 4])
+        if best is None or lift > best[0] + .3: best = (lift, k)
+    at = PHASE + (best[1] - lead) * B; print(SONG, "bar", first, "lift %.1f dB" % best[0], "song starts at %.2f s" % at)
+    a = int(max(0, at) * 48000); y = x[a:a + int(SEC * 48000)].copy(); n = int(.012 * 48000); y[:n] *= np.linspace(0, 1, n)[:, None]
+    n = int(1.1 * 48000); y[-n:] *= (np.cos(np.linspace(0, np.pi, n)) * .5 + .5)[:, None]
+    wavfile.write(os.path.join(work, "raw.wav"), 48000, y)
+    m = subprocess.run(["ffmpeg", "-hide_banner", "-i", os.path.join(work, "raw.wav"), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    level = float(m.rsplit("I:", 1)[1].split()[0]); g = -14.5 - level
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(work, "raw.wav"), "-af", f"volume={g:.2f}dB,alimiter=limit=.8:level=false", "-ar", "48000", os.path.join(work, "mix.wav")], check=True)
 
 
 sound(); picture()

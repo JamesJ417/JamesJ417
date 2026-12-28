@@ -1,6 +1,7 @@
 # Video 01: "It's been in every shot"
 
-13 seconds, 1080 x 1920, 24 fps. `python3 build.py <clips-dir> <work-dir> <out.mp4>` (add `--keep-words` to reuse the word layer).
+About 13 seconds, 1080 x 1920, 24 fps. `python3 build.py <jazz|funk|hiphop> <clips-dir> <music-dir> <work-dir> <out.mp4>`
+Times below are for the jazz version. The others follow their own song's beat.
 
 | Time | Picture | Words |
 | --- | --- | --- |
@@ -17,4 +18,10 @@ colder." From "Did you know?" on the wouldyoueathere.com home page, December 28,
 **Footage:** Mixkit, each clip listed there as "Free" (not "Restricted"): 12171 serving Parmesan, 42475 spreading cheese on a
 pizza, 44001 pepperoni pizza. The clips are not committed. Download them from mixkit.co as `<number>.mp4`.
 
-**Music and effects:** original, synthesised in `build.py`.
+**Music:** real recordings from Mixkit, each listed there under the "Mixkit Stock Music Free License". Not committed; save as `<number>.mp3`.
+
+- jazz: 808 "I'm Hungry!" by Michael Ramir C.
+- funk: 983 "Cherry on Top" by Michael Ramir C.
+- hiphop: 101 "Smooth Grooves" by Ahjay Stelino
+
+No generated tones or effects. The first version had them and the owner did not like them.
