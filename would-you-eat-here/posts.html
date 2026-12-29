@@ -26,7 +26,7 @@ const COL=["#2d4a9e","#5a8f29","#4aa8ff","#8f3b2e","#8b5cf6","#f0a020","#0083a8"
 const dots=(n,c="")=>`<div class="dots ${c}">${Array.from({length:n},(_,i)=>`<u class="${i?"":"on"}"></u>`).join("")}</div>`;
 const row=(a,t)=>`<div class="row">${a.map((x,i)=>`<div class="${i===t?"t":""}">${x}</div>`).join("")}</div>`;
 const DAYS=[["Mon",86],["Tue",100],["Wed",98],["Thu",93],["Fri",78],["Sat",3],["Sun",1]];   // share of the busiest day, from the site's chart
-const FL="Florida state inspection records,<br>as of December 28, 2026. Rounded.",ALL="Every county in Florida<br>and South Carolina";
+const FL="Florida state<br>inspection records",ALL="Every county in Florida<br>and South Carolina";
 const P=[
 ["1-tuesday","Tuesday","is the busiest day for restaurant inspectors.","Only about 1 in 150 visits is on a weekend.",`<div class="bars">${DAYS.map(([d,h],i)=>`<div class="${i==1?"t":""}"><u style="height:${Math.max(7,h*2.38)}px"></u>${d}</div>`).join("")}</div>`,FL],
 ["2-how-serious","Quiz time","Raw chicken is stored above <span style=\"white-space:nowrap\">ready-to-eat</span> salad.","You’re the inspector. How serious is it?",row(["High priority","Intermediate","Basic"],-1),ALL],

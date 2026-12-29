@@ -1,6 +1,8 @@
-"""Build the cheese video: real clips + words + a real recorded song. No generated sound.
+"""Build a quiz video: real clips + words + a real recorded song. No generated sound.
 
-    python3 build.py <version> <clips-dir> <music-dir> <work-dir> <out.mp4>
+    python3 build.py <version> <clips-dir> <music-dir> <work-dir> <out.mp4> [episode-folder]
+
+An episode folder holds words.html and clips.json. Without one, this builds the cheese video.
 
 1080 x 1920, 24 fps (the clips' own rate). Every cut lands on a beat of the chosen song.
 """
@@ -8,6 +10,7 @@ import json, os, subprocess, sys
 import cv2, numpy as np
 from scipy.io import wavfile
 HERE = os.path.dirname(os.path.abspath(__file__)); version, clips, music, work, out = sys.argv[1:6]; os.makedirs(work, exist_ok=True)
+EPISODE = os.path.abspath(sys.argv[6]) if len(sys.argv) > 6 else HERE
 FPS, W, H = 24, 1080, 1920
 # Mixkit track, beats per minute, first beat (s), beats for: question, chicken, beef, three quick shots, answer, end card
 SONG, BPM, PHASE, BEATS = {"jazz": ("808", 120, .244, [5, 4, 4, 1, 1, 1, 4, 6]), "funk": ("983", 130, .453, [5, 4, 4, 1, 1, 1, 5, 7]),
@@ -15,11 +18,12 @@ SONG, BPM, PHASE, BEATS = {"jazz": ("808", 120, .244, [5, 4, 4, 1, 1, 1, 4, 6]),
 B = 60 / BPM; E = [round(sum(BEATS[:k]) * B * FPS) / FPS for k in range(9)]; SEC = E[8]
 CLIP = [("12171", 0.0, .5, 1.0, 1.05, 1.0), ("42475", 3.75, .41, 1.02, 1.09, 1.12), ("44001", 1.2, .50, 1.02, 1.10, 1.22), ("12171", 2.0, .5, 1.22, 1.25, 1.0),
         ("42475", 4.7, .41, 1.2, 1.23, 1.12), ("44001", 5.0, .50, 1.2, 1.23, 1.22), ("12171", 8.0, .5, 1.18, 1.30, 1.03)]
+if EPISODE != HERE: CLIP = json.load(open(os.path.join(EPISODE, "clips.json")))
 SHOTS = [(E[k], E[k + 1], *c) for k, c in enumerate(CLIP)]      # clip, start (s), crop centre, zoom from, zoom to, lift
 
 
 def picture():
-    subprocess.run(["node", os.path.join(HERE, "words.js"), os.path.join(work, "w"), str(FPS), str(SEC), json.dumps([E[0], E[1], E[2], E[3], E[6], E[7], E[8]]), str(B)], check=True)
+    subprocess.run(["node", os.path.join(HERE, "words.js"), os.path.join(work, "w"), str(FPS), str(SEC), json.dumps([E[0], E[1], E[2], E[3], E[6], E[7], E[8]]), str(B), os.path.join(EPISODE, "words.html")], check=True)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-vf",
                             "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-colorspace", "bt709",
                             "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", os.path.join(work, "picture.mp4")], stdin=subprocess.PIPE)
