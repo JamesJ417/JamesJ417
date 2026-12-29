@@ -24,7 +24,7 @@ because it was fixed on the spot, plus 3 and 1, makes 8.8 points off. Two earlie
 and 55%, that averages 5.85 off, so 94. "Yes, dig in" is 88 to 100.
 
 **Footage:** Mixkit, each listed as "Free": 12166, 43011, 40522, 43055, 2433, 42469.
-**Music:** Mixkit Stock Music Free License. rnb: 1094 "Cotton Candy R&B Beat" by Michael Ramir C. pop: 158 "Happy Times" by Alejandro Magana (A. M.).
+**Music:** Mixkit Stock Music Free License. rnb (the chosen version): 1094 "Cotton Candy R&B Beat" by Michael Ramir C. pop: 158 "Happy Times" by Alejandro Magana (A. M.).
 **Sound effects:** Mixkit sound effects free license, all recordings: 2933 and 2935 plates, 132 and 133 cutlery, 3135 pan set down,
 931 service bell, 1791 cooking bell, 2531 typing, 1117 click, 121 frying (kitchen-only version).
 None of these files are committed. Save each as `<number>.mp4` or `<number>.mp3`.
