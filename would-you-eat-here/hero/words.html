@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
+@font-face{font-family:"Public Sans";src:url("../../film/assets/PublicSans.woff2") format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+body{font-family:"Public Sans";color:#fff;-webkit-font-smoothing:antialiased}
+#shade{position:absolute;inset:0;background:linear-gradient(rgba(9,22,42,.84) 0,rgba(9,22,42,.74) 470px,rgba(9,22,42,.30) 760px,rgba(9,22,42,0) 1250px)}
+.a{position:absolute;left:60px;right:60px;display:none}
+#q{top:300px;font-weight:850;font-size:100px;line-height:1;letter-spacing:-.045em;white-space:nowrap}
+#fake,#st{top:424px;font-weight:700;font-size:46px;letter-spacing:-.02em;color:#f4b63f;height:60px;line-height:60px}
+.card{position:absolute;left:0;right:0;background:#fff;color:#16243a;border-radius:34px;padding:30px 36px 32px 58px;height:236px;overflow:hidden;box-shadow:0 18px 50px rgba(5,14,30,.35)}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:var(--k)}
+.lv{font-weight:800;font-size:32px;color:var(--t);letter-spacing:.05em;text-transform:uppercase}
+.tx{font-weight:800;font-size:54px;line-height:1.08;letter-spacing:-.035em;margin-top:8px;text-wrap:balance}
+#fix{position:absolute;right:26px;bottom:-84px;background:#1f7a4d;color:#fff;font-weight:800;font-size:52px;letter-spacing:-.025em;padding:20px 38px 24px 30px;border-radius:26px;transform-origin:80% 50%;box-shadow:0 14px 34px rgba(5,14,30,.4);display:flex;align-items:center;gap:18px;border:6px solid #fff}
+#mc{top:520px;height:880px;background:#fff;color:#16243a;border-radius:44px;text-align:center;box-shadow:0 18px 50px rgba(5,14,30,.35)}
+#mc .n{position:absolute;left:0;right:0;top:222px;font-weight:850;font-size:200px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#mc .o{position:absolute;left:0;right:0;top:426px;font-weight:700;font-size:34px;letter-spacing:.1em;color:#56637a}
+#yes{position:absolute;left:50%;top:640px;margin-left:-330px;width:660px;background:#1f7a4d;color:#fff;border-radius:60px;font-weight:850;font-size:76px;line-height:120px;letter-spacing:-.035em}
+#ba{position:absolute;left:0;right:0;top:786px;font-weight:600;font-size:42px;letter-spacing:-.02em;color:#45536a}
+#p{top:560px}.pb{font-weight:850;font-size:146px;line-height:1.02;letter-spacing:-.05em}
+#ps{font-weight:700;font-size:56px;line-height:1.2;letter-spacing:-.025em;margin-top:44px}
+#dim{position:absolute;inset:0;background:rgba(9,22,42,.66);display:none}
+#end{left:0;right:0;top:0;height:1920px;background:#14335c}
+#lg{position:absolute;left:70px;top:430px}#lg svg{width:760px;height:auto;display:block}
+#cta{position:absolute;left:70px;right:60px;top:640px;font-weight:850;font-size:128px;line-height:1.02;letter-spacing:-.045em}
+#box{position:absolute;left:70px;right:70px;top:1090px;height:150px;border-radius:80px;background:#fff;color:#16243a;font-weight:700;font-size:58px;letter-spacing:-.03em;line-height:146px;padding-left:140px}
+#box svg{position:absolute;left:52px;top:46px}
+#url{position:absolute;left:70px;top:1300px;font-weight:850;font-size:84px;letter-spacing:-.045em;color:#f4b63f}
+.bar{position:absolute;left:0;right:0;bottom:0;height:26px;display:flex}.bar u{flex:1}
+</style></head><body><div id="shade"></div><div id="dim"></div>
+<div class="a" id="q">Would you eat here?</div>
+<div class="a" id="fake">This one’s made up. Yours isn’t.</div>
+<div class="a" id="st"></div>
+<div class="a" id="cards" style="top:520px;height:900px">
+<div class="card" id="c1" style="--k:#3b7fc9;--t:#2a64a3;top:0"><div class="lv">Basic</div><div class="tx">A cracked floor tile</div></div>
+<div class="card" id="c2" style="--k:#d9960a;--t:#96660a;top:262px"><div class="lv">Intermediate</div><div class="tx">No paper towels at the hand-wash sink</div></div>
+<div class="card" id="c3" style="--k:#c8452c;--t:#b23a23;top:524px;overflow:visible"><div class="lv">High priority</div><div class="tx">Raw chicken stored above ready‑to‑eat salad</div>
+<div id="fix"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.500l5.500 5.500L20 7"/></svg>Fixed on the spot</div></div></div>
+<div class="a" id="mc"><svg width="560" height="560" viewBox="0 0 560 560" style="position:absolute;left:200px;top:44px"><circle cx="280" cy="280" r="250" fill="none" stroke="#dde4ed" stroke-width="30"/><circle cx="280" cy="280" r="214" fill="none" stroke="#c5cfdc" stroke-width="3"/><circle id="arc" cx="280" cy="280" r="250" fill="none" stroke="#1f7a4d" stroke-width="30" stroke-linecap="round" transform="rotate(-90 280 280)"/></svg>
+<div class="n" id="num">0</div><div class="o">OUT OF 100</div><div id="yes">Yes — dig in</div><div id="ba">Based on its last 3 visits, not just one</div></div>
+<div class="a" id="p"><div class="pb" id="p1">We inform.</div><div class="pb" id="p2" style="color:#f4b63f">We don’t bash.</div><div id="ps">One inspection is one day.<br>So we look at the pattern.</div></div>
+<div class="a" id="end"><div id="lg"></div><div id="cta">Look up your <span style="color:#f4b63f;white-space:nowrap">favorite spot.</span></div>
+<div id="box"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#14335c" stroke-width="2.6" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="7"/><path d="M16 16l5 5"/></svg><span id="ty"></span><span id="ca" style="font-weight:400">|</span></div><div id="url">wouldyoueathere.com</div><div class="bar"></div></div>
+<script>
+const COL=["#2d4a9e","#5a8f29","#4aa8ff","#8f3b2e","#8b5cf6","#f0a020","#0083a8","#f48fb1"];document.querySelector(".bar").innerHTML=COL.map(c=>`<u style="background:${c}"></u>`).join("");
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),p=(t,a,d)=>cl((t-a)/d),eo=x=>1-Math.pow(1-x,4),bk=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pop=(e,t,a)=>{const u=p(t,a,.28);e.style.opacity=u>0?1:0;e.style.transform=`scale(${.55+.45*bk(u)})`},up=(e,t,a,d=46)=>{const u=eo(p(t,a,.32));e.style.opacity=cl(u*1.6);e.style.transform=`translateY(${(1-u)*d}px)`};
+const ring=2*Math.PI*250;$("arc").style.strokeDasharray=ring;
+// T: hook, note 1, note 2, note 3, fixed, meter, promise, end card, finish (s). B: one beat. YES: when the ring lands.
+window.setTimes=(T,B)=>{const on=(i,a,b,t)=>{$(i).style.display=t>=a&&t<b?"block":"none"},YES=T[5]+3*B;
+window.seek=t=>{t+=1e-6;on("shade",0,T[6],t);on("dim",T[6],T[7],t);on("q",0,T[6],t);on("fake",0,T[1],t);on("st",T[1],T[6],t);on("cards",T[1],T[5]+.2,t);on("mc",T[5],T[6],t);on("p",T[6],T[7],t);on("end",T[7],T[8]+1,t);
+ up($("fake"),t,B);const k=t<T[2]?0:t<T[3]?1:t<T[4]?2:t<T[5]?3:4;$("st").textContent=["The inspector’s note, 1 of 3","2 of 3. Still yes?","3 of 3. How about now?","Fixed before the inspector left.","One day isn’t the whole story."][k];up($("st"),t,T[1+k],18);
+ up($("c1"),t,T[1],90);up($("c2"),t,T[2],90);up($("c3"),t,T[3],90);pop($("fix"),t,T[4]-.04);
+ const s=p(t,T[4]-.04,.3);$("c3").style.setProperty("--k",s>.4?"#1f7a4d":"#c8452c");const out=p(t,T[5]-.05,.25);$("cards").style.transform=`translateX(${-1150*out*out}px)`;
+ up($("mc"),t,T[5],120);const m=eo(p(t,T[5]+.15,YES-T[5]-.15));$("num").textContent=Math.round(94*m);$("arc").style.strokeDashoffset=ring*(1-.94*m);pop($("yes"),t,YES-.04);up($("ba"),t,YES+.35,20);
+ up($("p1"),t,T[6]-.05);up($("p2"),t,T[6]+B-.05);up($("ps"),t,T[6]+2*B-.05);
+ up($("lg"),t,T[7]-.05);up($("cta"),t,T[7]+.1);up($("box"),t,T[7]+.35);const w="the place you ate last night",n=Math.floor(w.length*p(t,T[7]+2*B,3*B));$("ty").textContent=w.slice(0,n);$("ca").style.opacity=n<w.length&&(n>0||Math.floor(t*3)%2)?1:0;pop($("url"),t,T[7]+.6);$("url").style.transformOrigin="0 50%"}};
+</script></body></html>
